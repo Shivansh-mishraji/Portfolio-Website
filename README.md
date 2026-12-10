@@ -2,7 +2,7 @@
 
 Personal portfolio of **Shivansh Mishra**, a B.Tech Computer Science & Engineering student at Babu Banarasi Das University, Lucknow, focused on Python backend engineering, AI-enabled applications, and applied machine learning.
 
-> **Redesign preview:** [Open the futuristic portfolio preview](https://resume-webpage-ashy.vercel.app/redesign-preview/) when the branch deployment is available. This preview is kept separate from the existing root website while it is being reviewed.
+**Redesign preview:** Open the Vercel deployment attached to the PR for `feat/futuristic-portfolio-redesign`, then visit `/redesign-preview/`. The preview is kept separate from the existing root website while it is being reviewed.
 
 ## Featured projects
 
