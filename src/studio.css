@@ -227,3 +227,33 @@ section:not(#hero) {content-visibility:visible; padding:74px 6%}
   .shell-demo {width:88%; padding:14px}
   .shell-demo span, .shell-demo code {font-size:10px}
 }
+
+#experience .story {align-items:start; gap:0 6%; margin:0}
+#experience .story > div {border-top:1px solid #343140; padding-top:24px; margin-top:20px}
+#experience .story h3 {font-size:21px}
+#experience .story p {margin:10px 0 24px}
+#experience .story small {color:#b9a5ef; font-size:11px; margin-bottom:10px}
+#about .story {margin:0}
+#about .story img {max-width:320px; box-shadow:0 0 0 1px #ffffff30,0 18px 48px #0004}
+#about p {max-width:54ch}
+.library {align-items:stretch}
+.library a {display:flex; justify-content:space-between; border:0; border-top:1px solid var(--border); border-radius:0; background:none; padding:15px 0; margin:0; font-size:14px; font-weight:500}
+.library a:hover {color:var(--cyan); transform:translateX(3px)}
+#contact {background:radial-gradient(ellipse at 20% 0%,#2a204570,transparent 65%),#101015}
+#contact .ct-grid {grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.reach p {max-width:46ch; color:var(--txt2); margin:14px 0 30px; line-height:1.8}
+.reach > a {display:block; width:fit-content; max-width:100%; overflow-wrap:anywhere; margin-bottom:12px; color:var(--txt); text-decoration:none}
+.reach > .address {font-size:clamp(16px,1.7vw,24px); letter-spacing:-.04em; color:#cbbaff}
+.reach > a:hover {text-decoration:underline}
+.reach .references {margin-top:28px; gap:18px}
+#cform input, #cform textarea {background:#101016; border:1px solid #413e4a; color:var(--txt); font-size:16px; border-radius:7px}
+#cform input:focus, #cform textarea:focus {border-color:#c8b6ff; box-shadow:0 0 0 3px #c8b6ff1a}
+#cform .btn-send {background:#c5b1ff; color:#1c142c; border-radius:7px; font-weight:600; box-shadow:none}
+#delivery {font-size:14px; color:#dfd0ff}
+#delivery:empty {display:none}
+.endnote {display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding:24px max(6%, (100% - 1240px)/2); font:11px var(--mono); color:var(--txt2); background:var(--bg)}
+.endnote a {color:#ddd4f1; text-decoration:none}
+@media(max-width:850px) {
+  #contact .ct-grid {grid-template-columns:minmax(0,1fr); gap:32px}
+  #cform .frow {grid-template-columns:minmax(0,1fr)}
+}
