@@ -56,7 +56,7 @@ li + li { margin-top: .14em }
 @page { size: A4; margin: 12mm 14mm }
 @media print {
   :root { background: white }
-  body { font-size: 10.5pt; line-height: 1.28 }
+  body { font-size: 11pt; line-height: 1.32 }
   main { padding: 0; box-shadow: none; max-width: none; margin: 0 }
   nav { display: none }
   a { text-decoration: none }
