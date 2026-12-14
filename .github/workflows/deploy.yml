@@ -49,7 +49,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/portfolio-check" --no-audit --no-fund playwright-core@1.51.1 esbuild@0.25.12
           npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
           mkdir -p "$RUNNER_TEMP/preview"
-          cp dist/resume*.html "$RUNNER_TEMP/preview/"
+          cp dist/resume*.html dist/resume.css "$RUNNER_TEMP/preview/"
           "$RUNNER_TEMP/portfolio-check/node_modules/.bin/esbuild" src/sculpture.js --bundle --minify --format=iife --outfile="$RUNNER_TEMP/knot.js"
           node --input-type=module <<'JS'
           import { readFileSync, writeFileSync } from 'node:fs'
@@ -131,13 +131,23 @@ jobs:
             await page.waitForSelector('#delivery:text("submitted")')
             assert.equal(await page.inputValue('#fm'), '')
             const resumes = await page.locator('.library a[href*="resume-"]').evaluateAll(links => links.map(a => a.href))
-            assert.equal(resumes.length, 5)
+            assert.equal(resumes.length, 6)
+            const roles = new Set(['Python Backend Engineer', 'AI Engineer', 'Software Engineer'])
             for (const url of resumes) {
               assert.equal((await page.goto(url)).status(), 200)
               assert.ok(await page.isVisible('button[onclick*="print"]'))
+              if (await page.locator('main header p').count()) {
+                const role = await page.innerText('main header p')
+                assert.ok(roles.delete(role))
+                assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+                assert.ok(await page.evaluate(() => getComputedStyle(document.body).fontFamily.includes('Arial')))
+                const pdf = await page.pdf({ format: 'A4', preferCSSPageSize: true })
+                assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length, 1, role)
+              }
               await page.click('a[href="./#resume"]')
               await page.waitForSelector('#resume')
             }
+            assert.equal(roles.size, 0)
             await page.goto('file://' + process.env.RUNNER_TEMP + '/preview/index.html')
             await page.waitForSelector('.sculpture.ready')
             assert.ok(await page.locator('.story img').evaluate(img => img.naturalWidth > 0))

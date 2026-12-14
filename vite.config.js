@@ -31,6 +31,7 @@ export default defineConfig({
       input: {
         resume: resolve(__dirname, 'resume.html'),
         main: resolve(__dirname, 'index.html'),
+        'resume-python-backend': resolve(__dirname, 'resume-python-backend.html'),
         'resume-master': resolve(__dirname, 'resume-master.html'),
         'resume-ml-engineer': resolve(__dirname, 'resume-ml-engineer.html'),
         'resume-data-scientist': resolve(__dirname, 'resume-data-scientist.html'),
