@@ -75,7 +75,7 @@
      NAV
 ════════════════════════════════════════════ -->
   <nav id="nav" role="navigation" aria-label="Main navigation">
-    <a href="#hero" class="logo">SM<span style="color:var(--cyan)">.</span></a>
+    <a href="#hero" class="logo" aria-label="Shivansh Mishra, home">SM<span style="color:var(--cyan)">.</span></a>
     <ul class="nav-ul">
       <li><a href="#projects">Work</a></li>
       <li><a href="#about">About</a></li>
@@ -88,15 +88,13 @@
       aria-controls="mobnav" type="button"><span></span><span></span><span></span></button>
   </nav>
 
-  <nav class="mob-nav" id="mobnav" role="dialog" aria-modal="true" aria-label="Mobile navigation" hidden>
+  <nav class="mob-nav" id="mobnav" aria-label="Mobile navigation" hidden>
+    <a href="#projects" onclick="closeNav()">Work</a>
     <a href="#about" onclick="closeNav()">About</a>
-    <a href="#skills" onclick="closeNav()">Skills</a>
-    <a href="#projects" onclick="closeNav()">Projects</a>
-    <a href="#experience" onclick="closeNav()">Experience</a>
-    <a href="#certifications" onclick="closeNav()">Certificates</a>
-    <a href="#resume" onclick="closeNav()">Resume</a>
-    <a href="#education" onclick="closeNav()">Education</a>
-    <a href="#contact" onclick="closeNav()">Contact</a>
+    <a href="#skills" onclick="closeNav()">Toolkit</a>
+    <a href="#experience" onclick="closeNav()">Journey</a>
+    <a href="#resume" onclick="closeNav()">Résumé</a>
+    <a href="#contact" onclick="closeNav()">Get in touch ↗</a>
   </nav>
 
   <!-- ════════════════════════════════════════════
@@ -110,10 +108,10 @@
         <span class="open-to">Available for internships</span>
         <h1>Shivansh<br><span>Mishra.</span></h1>
         <div class="position">Backend &amp; AI Engineer</div>
-        <p>I build Python APIs and AI tools. My latest projects help students compare résumés with job descriptions and keep track of internship applications.</p>
+        <p>I build Python APIs with FastAPI and SQLAlchemy. My AI projects turn documents into useful feedback, even when a model is unavailable.</p>
         <div class="actions">
           <a href="#projects">Explore my work ↓</a>
-          <a href="#resume">View résumé ↗</a>
+          <a href="./resume-master.html">View résumé ↗</a>
         </div>
         <div class="channels">
           <a aria-label="GitHub" href="https://github.com/Shivansh-mishraji"><i class="fab fa-github"></i></a>
@@ -139,8 +137,8 @@
   </div>
   <section id="projects">
     <div class="con">
-      <span class="lbl">Project showcase</span>
-      <h2 class="ttl">Selected work.</h2>
+      <span class="lbl">Engineering projects</span>
+      <h2 class="ttl">Selected work</h2>
       <div class="builds">
         <article>
           <div class="art doc" aria-hidden="true"><i class="fas fa-file-alt"></i></div>
@@ -167,8 +165,8 @@
           <a href="https://github.com/Shivansh-mishraji/PlaceTrack" aria-label="Source for PlaceTrack">Source ↗</a></div>
         </article>
       </div>
-      <details class="index" id="archive" open>
-        <summary>Browse the project index</summary>
+      <details class="index" id="archive">
+        <summary>Search all 27 projects and repositories</summary>
         <input type="search" aria-label="Search projects" placeholder="Search by project, technology or topic">
         <output aria-live="polite"></output>
         <ul>
