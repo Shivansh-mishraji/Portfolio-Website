@@ -97,3 +97,21 @@ section:not(#hero) {content-visibility:visible; padding:74px 6%}
   html {scroll-behavior:auto}
   *,*::before,*::after {animation:none!important; transition:none!important}
 }
+
+/* Allow long addresses, repository names and form controls to shrink with the grid. */
+.ct-grid > *, .frow > *, .ctlk > div:last-child, .intro-grid > *,
+.story > *, .strip a, .library > *, .builds > * {min-width:0}
+.ctlk, .index li, #delivery, .strip a {overflow-wrap:anywhere}
+@media(max-width:420px) {
+  .ct-grid, .frow, .edu-g, .intro-grid, .builds, .story, .library {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .ctlk {gap:10px; padding:10px; font-size:13px}
+  .intro-grid h1 {font-size:17vw}
+  .index {padding:15px}
+  .index input, .cf input, .cf textarea {min-width:0; max-width:100%}
+  .strip a {font-size:11px}
+  .strip img {width:32px; height:32px}
+  .sculpture figcaption {font-size:9px; gap:6px}
+  .channels {gap:13px}
+}
