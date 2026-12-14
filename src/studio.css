@@ -45,7 +45,7 @@ section:not(#hero) {content-visibility:visible; padding:74px 6%}
 .strip a:first-child {border:0; padding:0}
 .strip small,.builds small,.story small {display:block; text-transform:uppercase; letter-spacing:.12em; font:10px var(--mono); color:#b6aacd; margin-bottom:5px}
 .strip img {border-radius:50%; object-fit:cover; object-position:50% 23%}
-.builds,.story,.library {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:28px 0 18px}
+.builds,.story,.library {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:28px 0 18px}
 .story,.library {grid-template-columns:1fr 1fr}
 .builds article,.library article,details.index {background:#13131a; border:1px solid var(--border); border-radius:12px; padding:24px; overflow:hidden}
 .builds article {display:flex; flex-direction:column}
@@ -53,14 +53,11 @@ section:not(#hero) {content-visibility:visible; padding:74px 6%}
 .references {margin-top:auto}
 .references a,.index a,.story a {color:#c9b7ff; text-decoration:none; font-size:13px}
 .references a:hover,.story a:hover,.index a:hover {text-decoration:underline}
-.art {height:170px; margin:-24px -24px 24px; display:grid; place-items:center; position:relative; overflow:hidden; background:radial-gradient(ellipse at bottom,#264f59,#0d1b23)}
-.art i {font-size:72px; color:#a7ebdf; transform:perspective(400px) rotateX(32deg) rotateZ(-22deg); filter:drop-shadow(-6px 10px 0 #41626c) drop-shadow(0 10px 0 #2a4653); transition:transform .5s}
+.art {height:200px; margin:-24px -24px 24px; display:grid; place-items:center; position:relative; overflow:hidden; background:radial-gradient(ellipse at bottom,#264f59,#0d1b23)}
 .art.space {background:radial-gradient(ellipse,#493264,#161324 76%)}
 .space:before {content:''; width:98px; height:98px; border-radius:50%; background:radial-gradient(at 28% 18%,#eadcff,#7951b3 35%,#211634 69%); box-shadow:0 0 30px #c0a5fa55}
 .space:after {content:''; width:65%; height:40%; position:absolute; transform:rotate(-20deg); border-radius:50%; border:1px solid #c9b6ed; box-shadow:0 0 0 15px #cfacff0c,0 0 0 28px #cfacff0a}
 .art.cli {background:radial-gradient(ellipse at bottom,#533928,#211814)}
-.cli i {color:#ffd1a0; filter:drop-shadow(3px 6px 0 #81583a); transform:rotate(-9deg)}
-.builds article:hover i {transform:rotate(0) scale(1.12)}
 .index summary {cursor:pointer; font-weight:500}
 .index input {margin:20px 0 10px; width:100%; border:1px solid #494255; border-radius:6px; padding:13px; color:white; background:#0d0d13}
 .index li:not([hidden]) {display:flex; align-items:center; flex-wrap:wrap; gap:14px; padding:13px 0; border-top:1px solid var(--border)}
@@ -114,4 +111,119 @@ section:not(#hero) {content-visibility:visible; padding:74px 6%}
   .strip img {width:32px; height:32px}
   .sculpture figcaption {font-size:9px; gap:6px}
   .channels {gap:13px}
+}
+
+/* Project walkthrough */
+.spotlight, .practice {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(24px,5vw,80px);
+  align-items:center;
+  padding:clamp(24px,3.4vw,52px);
+  border:1px solid #373446;
+  border-radius:16px;
+  background:linear-gradient(116deg,#17161f 40%,#211d34);
+}
+.spotlight {margin-top:30px}
+.spotlight h3, .practice h3 {
+  font:600 clamp(24px,2.65vw,38px)/1.12 var(--head);
+  letter-spacing:-.05em;
+}
+.overline {
+  display:block;
+  font:11px var(--mono);
+  color:#a2ddcf;
+  margin-bottom:18px;
+}
+.spotlight p, .practice p {
+  font-size:15px;
+  line-height:1.7;
+  color:#c0bdce;
+  margin:14px 0 20px;
+}
+.stack {display:flex; gap:7px; flex-wrap:wrap; list-style:none}
+.stack li {
+  font:12px var(--mono);
+  color:#d4cee5;
+  background:#ffffff06;
+  border:1px solid #ffffff23;
+  border-radius:6px;
+  padding:7px 10px;
+}
+.brief .actions {margin-top:28px}
+.pipeline {
+  background:linear-gradient(125deg,#12111b,#11101a);
+  border:1px solid #49435e;
+  border-radius:12px;
+  padding:24px;
+  box-shadow:0 20px 35px #07060b40;
+}
+.pipeline h4 {font:500 12px/1.6 var(--mono); color:#c6addf; padding-bottom:12px}
+.pipeline details {position:relative; padding-left:24px; border-top:1px solid #2c293b}
+.pipeline details::before {
+  content:"";
+  position:absolute;
+  width:8px;
+  height:8px;
+  border:1px solid #8975b6;
+  border-radius:50%;
+  top:22px;
+  left:0;
+}
+.pipeline details[open]::before {background:#c4aaff; box-shadow:0 0 12px #b48fff80}
+.pipeline summary, .index summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  list-style:none;
+  cursor:pointer;
+  font-weight:500;
+}
+.pipeline summary {padding:14px 0; font-size:15px}
+.pipeline summary::after, .index summary::after {content:"+"; font:20px var(--mono); color:var(--cyan)}
+.pipeline details[open] summary::after, .index[open] summary::after {content:"−"}
+.pipeline p {font-size:14px; margin:0 0 16px}
+.pipeline summary:hover, .index summary:hover, .strip a:hover, .channels a:hover {color:#cdbaff}
+.shell-demo {
+  display:grid;
+  gap:6px;
+  width:min(82%,330px);
+  border:1px solid #735947;
+  border-radius:9px;
+  background:linear-gradient(130deg,#352a25,#181516);
+  box-shadow:0 18px 30px #0006;
+  padding:16px 20px;
+  transform:perspective(700px) rotateY(-10deg) rotateZ(-4deg);
+  transition:transform .45s;
+}
+.builds article:hover .shell-demo {transform:perspective(700px) rotateY(0)}
+.shell-demo code, .shell-demo span {font:12px/1.6 var(--mono); color:#ebd9c3}
+.shell-demo span {color:#c5aa91; border-bottom:1px solid #ffffff20; padding-bottom:8px}
+.shell-demo .valid {color:#a5e5c3}
+.art.space {background-image:radial-gradient(#c9aeff50 .8px,transparent 1px),radial-gradient(ellipse,#493264,#161324 76%); background-size:19px 19px,100% 100%}
+.art.space::after {transition:transform .6s}
+.builds article:hover .space::after {transform:rotate(-36deg)}
+#skills .tabs {margin:24px 0 18px; flex-wrap:wrap; overflow:visible}
+#skills .tab {color:#c6c2d3; background:#15141e; border-radius:7px}
+#skills .tab.on {color:#1c152b; background:#c6b3fa}
+.practice {background:#131319}
+.practice h3 {font-size:24px}
+.practice a {color:#c9b7ff; font-size:14px; text-underline-offset:5px}
+.practice .stack {gap:10px}
+.practice .stack li {font-size:13px; padding:10px 14px}
+#projects, #skills, #experience, #resume {border-bottom:1px solid #24232c}
+.intro-grid p {max-width:490px}
+#hero {background:radial-gradient(ellipse at 75% 52%,#30234a90,transparent 45%),#0b0b10}
+.sculpture {background:radial-gradient(#9991c743 .7px,transparent 1px) center / 22px 22px}
+.sculpture canvas:focus-visible {outline-offset:-3px}
+@media(max-width:800px) {
+  .spotlight, .practice {grid-template-columns:minmax(0,1fr)}
+  .pipeline {padding:16px}
+  .pipeline summary {font-size:14px}
+  .spotlight .actions a {padding:12px}
+  .practice .stack li {padding:6px 9px; font-size:11px}
+  #skills .tab {font-size:12px; padding:9px 12px}
+  .spotlight, .practice {padding:18px}
+  .shell-demo {width:88%; padding:14px}
+  .shell-demo span, .shell-demo code {font-size:10px}
 }
