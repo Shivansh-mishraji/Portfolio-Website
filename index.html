@@ -6,20 +6,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' wss: https://formsubmit.co ; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self';">
-  <title>Shivansh Mishra | Backend AI & Systems Engineer</title>
+  <title>Shivansh Mishra | B.Tech CSE · Python, AI &amp; Software Engineering</title>
   <meta name="description"
-    content="Shivansh Mishra — Backend AI & Systems Engineer. Architecting high-performance FastAPI backends, in-memory stream processing, and Google Gemini AI integrations.">
+    content="Third-year B.Tech CSE student in Lucknow building PlaceTrack, Python APIs and AI tools. Seeking Python backend, AI engineering and software engineering internships.">
   <meta name="keywords"
     content="Shivansh Mishra, Backend AI Engineer, FastAPI, Python, SQLAlchemy, Systems Engineering, LLM Integration, LeetCode, HackerRank, PostgreSQL, Docker, Lucknow">
   <meta name="author" content="Shivansh Mishra">
-  <meta property="og:title" content="Shivansh Mishra | Backend AI & Systems Engineer">
+  <meta property="og:title" content="Shivansh Mishra | B.Tech CSE · Python, AI &amp; Software Engineering">
   <meta property="og:description"
-    content="Architecting resilient backend systems and high-throughput AI pipelines with FastAPI, Python & Google Gemini.">
+    content="Third-year B.Tech CSE student in Lucknow building PlaceTrack, Python APIs and AI tools. Seeking Python backend, AI engineering and software engineering internships.">
   <meta property="og:image" content="https://raw.githubusercontent.com/Shivansh-mishraji/Portfolio-Website/main/Passport_size_photo.jpeg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Shivansh Mishra | Backend AI & Systems Engineer">
+  <meta name="twitter:title" content="Shivansh Mishra | B.Tech CSE · Python, AI &amp; Software Engineering">
   <meta name="twitter:description"
-    content="Architecting resilient backend systems and high-throughput AI pipelines with FastAPI, Python & Google Gemini.">
+    content="Third-year B.Tech CSE student in Lucknow building PlaceTrack, Python APIs and AI tools. Seeking Python backend, AI engineering and software engineering internships.">
   <meta name="twitter:image" content="https://raw.githubusercontent.com/Shivansh-mishraji/Portfolio-Website/main/Passport_size_photo.jpeg">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -53,7 +53,7 @@
       "https://www.hackerrank.com/profile/shivanshmishra83",
       "https://www.kaggle.com/shivansh7275"
     ],
-    "jobTitle": "Backend AI & Systems Engineer",
+    "jobTitle": "Third-year B.Tech CSE student",
     "affiliation": {
       "@type": "CollegeOrUniversity",
       "name": "Babu Banarasi Das University"
@@ -105,12 +105,12 @@
   <section id="hero">
     <div class="con intro-grid">
       <div>
-        <span class="open-to">Available for internships</span>
+        <span class="open-to">Open to internships · India or remote</span>
         <h1>Shivansh<br><span>Mishra.</span></h1>
-        <div class="position">Backend &amp; AI Engineer</div>
-        <p>I build Python APIs with FastAPI and SQLAlchemy. My résumé analyzer helps candidates find gaps in their applications, even when an AI service is unavailable.</p>
+        <div class="position">Third-year B.Tech CSE student</div>
+        <p>I’m preparing for Python backend, AI engineering and software engineering roles. I’m building PlaceTrack to help students manage their job and internship applications.</p>
         <div class="actions">
-          <a href="#projects">Explore my work ↓</a>
+          <a href="#projects">Explore PlaceTrack ↓</a>
           <a href="./resume-master.html">View résumé ↗</a>
         </div>
         <div class="channels">
@@ -138,31 +138,31 @@
   <section id="projects">
     <div class="con">
       <span class="lbl">Engineering projects</span>
-      <h2 class="ttl">Selected work</h2>
-      <article class="spotlight">
+      <h2 class="ttl">Selected projects</h2>
+      <article class="spotlight" id="placetrack">
         <div class="brief">
-          <span class="overline">AI integration · Team lead</span>
-          <h3>AI Resume Analyzer</h3>
-          <p>Upload a résumé and a job description to see which skills match, where the gaps are, and what to improve before applying.</p>
-          <ul class="stack"><li>FastAPI</li><li>PyMuPDF</li><li>React</li><li>Pytest</li></ul>
+          <span class="overline">Flagship project · Python CLI · v0.0.9</span>
+          <h3>PlaceTrack</h3>
+          <p>When applications pile up, it’s easy to lose track of who replied. I built a command-line tracker to record applications, find a company and see which interviews are in progress.</p>
+          <ul class="stack"><li>Python</li><li>Input validation</li><li>In-memory CRUD</li></ul>
           <div class="actions">
-            <a href="https://ai-powered-resume-analyzer-pi.vercel.app/">Try the analyzer ↗</a>
-            <a href="https://github.com/Shivansh-mishraji/AI-Powered-Resume-Analyzer">Source code ↗</a>
+            <a href="https://github.com/Shivansh-mishraji/PlaceTrack">View on GitHub ↗</a>
+            <a href="https://github.com/Shivansh-mishraji/PlaceTrack/blob/main/main.py">Read main.py ↗</a>
           </div>
         </div>
         <div class="pipeline">
-          <h4>How a request moves through the API</h4>
+          <h4>Inside PlaceTrack</h4>
           <details open name="flow">
-            <summary>Parse the document</summary>
-            <p>The API extracts text from a PDF in memory with PyMuPDF. The original document stays off disk.</p>
+            <summary>Validate an application</summary>
+            <p>The CLI checks required fields, parses dates with Python’s datetime module and accepts five statuses. A typo triggers another prompt before the record is added.</p>
           </details>
           <details name="flow">
-            <summary>Choose a scoring path</summary>
-            <p>With a user-provided key, the app can call Gemini, OpenAI or Claude. Without a key, a rule-based matcher compares skills locally.</p>
+            <summary>Find and update records</summary>
+            <p>Search for an application or filter by status, then update individual fields. Before deleting a record, the CLI displays it and asks for confirmation.</p>
           </details>
           <details name="flow">
-            <summary>Return a report</summary>
-            <p>The interface presents a match score, missing skills and interview prompts. Candidates can export a PDF for later review.</p>
+            <summary>Plan the backend</summary>
+            <p>Records currently live in memory for one session. My next milestones are saving them between runs, moving to a relational database and exposing the same operations through a REST API.</p>
           </details>
         </div>
       </article>
@@ -170,16 +170,19 @@
         <article>
           <div class="art cli" aria-hidden="true">
             <div class="shell-demo">
-              <span>PlaceTrack · input validation</span>
-              <code>Role &nbsp; &nbsp; Backend intern</code>
-              <code>Status &nbsp; Applied</code>
-              <code class="valid">✓ &nbsp;Valid application</code>
+              <span>AI Resume Analyzer</span>
+              <code>Input &nbsp; Résumé + job description</code>
+              <code>Match &nbsp; AI or rule-based scoring</code>
+              <code class="valid">Output &nbsp; Skills report · PDF</code>
             </div>
           </div>
-          <small>Developer tools · In progress</small>
-          <h3>PlaceTrack</h3>
-          <p>A Python command-line tracker for internship applications. It validates dates, statuses and required fields before accepting an entry.</p>
-          <div class="references"><a href="https://github.com/Shivansh-mishraji/PlaceTrack">Code and roadmap ↗</a></div>
+          <small>AI engineering · FastAPI / React</small>
+          <h3>AI Resume Analyzer</h3>
+          <p>I led a team building a tool that compares a résumé with a job description. It parses PDFs in memory and supports rule-based scoring when an AI provider is unavailable.</p>
+          <div class="references">
+            <a href="https://ai-powered-resume-analyzer-pi.vercel.app/">Try the analyzer ↗</a>
+            <a href="https://github.com/Shivansh-mishraji/AI-Powered-Resume-Analyzer">Source code ↗</a>
+          </div>
         </article>
         <article>
           <div class="art space" aria-hidden="true"></div>
@@ -197,7 +200,7 @@
         <input type="search" aria-label="Search projects" placeholder="Search by project, technology or topic">
         <output aria-live="polite"></output>
         <ul>
-          <li><strong>PlaceTrack<span>Python CLI for tracking internship and job applications</span></strong>
+          <li><strong>PlaceTrack<span>Python CLI with record validation, search, status filters, updates and confirmed deletion</span></strong>
           
           <a href="https://github.com/Shivansh-mishraji/PlaceTrack" aria-label="Source for PlaceTrack">Source ↗</a></li>
           <li><strong>devorbit<span>Interactive skill galaxy for backend and SDE interview preparation</span></strong>
@@ -288,8 +291,8 @@
       <div>
         <span class="lbl">About me</span>
         <h2 class="ttl">Behind the code</h2>
-        <p>I’m Shivansh, a third-year computer science student in Lucknow. I’m interested in the software behind AI products, from database design to error handling.</p>
-        <p>I like tracing a request from a FastAPI endpoint to the database and back. In PlaceTrack, I’m starting with a command-line tracker and working toward persistent storage and a web API.</p>
+        <p>I study Computer Science and Engineering at Babu Banarasi Das University in Lucknow, specializing in Cloud Computing and Machine Learning.</p>
+        <p>PlaceTrack started with a question I face as a student. How can I keep track of applications as they move from submission to interview? Building it in Python gives me a way to practice data modeling and think through what happens when users enter unexpected values.</p>
         <p>My current focus is testing Python APIs, working with SQLAlchemy and Alembic, and building reliable fallbacks for AI applications.</p>
         <p id="interests">Away from the keyboard, I enjoy cycling, cricket, gardening, travel, yoga, anime and music. I also follow robotics.</p>
         <a href="#contact">Contact me ↗</a>
@@ -393,8 +396,8 @@
         <article>
           <h3>Résumé library</h3>
           <p>Open a résumé to read it, print it or save a PDF.</p>
-          <a href="./resume-master.html">Master résumé ↗</a>
-          <a href="./resume-ai-engineer.html">Backend &amp; AI engineer ↗</a>
+          <a href="./resume-master.html">Software engineering résumé ↗</a>
+          <a href="./resume-ai-engineer.html">Python backend &amp; AI résumé ↗</a>
           <a href="./resume-ml-engineer.html">Machine learning engineer ↗</a>
           <a href="./resume-data-scientist.html">Data scientist ↗</a>
           <a href="./resume-data-analyst.html">Data analyst ↗</a>
