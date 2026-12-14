@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' wss: https://formsubmit.co https://ntfy.sh; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; frame-ancestors 'none';">
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' wss: https://formsubmit.co ; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self';">
   <title>Shivansh Mishra | Backend AI & Systems Engineer</title>
   <meta name="description"
     content="Shivansh Mishra — Backend AI & Systems Engineer. Architecting high-performance FastAPI backends, in-memory stream processing, and Google Gemini AI integrations.">
@@ -16,16 +16,14 @@
   <meta property="og:description"
     content="Architecting resilient backend systems and high-throughput AI pipelines with FastAPI, Python & Google Gemini.">
   <meta property="og:image" content="https://raw.githubusercontent.com/Shivansh-mishraji/Portfolio-Website/main/Passport_size_photo.jpeg">
-  <meta property="og:url" content="https://shivansh-mishraji.github.io/Portfolio-Website/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Shivansh Mishra | Backend AI & Systems Engineer">
   <meta name="twitter:description"
     content="Architecting resilient backend systems and high-throughput AI pipelines with FastAPI, Python & Google Gemini.">
   <meta name="twitter:image" content="https://raw.githubusercontent.com/Shivansh-mishraji/Portfolio-Website/main/Passport_size_photo.jpeg">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://shivansh-mishraji.github.io/Portfolio-Website/">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
   <link rel="apple-touch-icon" href="./Passport_size_photo.jpeg">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -47,7 +45,6 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Shivansh Mishra",
-    "url": "https://shivansh-mishraji.github.io/Portfolio-Website/",
     "image": "https://raw.githubusercontent.com/Shivansh-mishraji/Portfolio-Website/main/Passport_size_photo.jpeg",
     "sameAs": [
       "https://www.linkedin.com/in/shivansh-mishra-132b97358",
@@ -57,7 +54,7 @@
       "https://www.kaggle.com/shivansh7275"
     ],
     "jobTitle": "Backend AI & Systems Engineer",
-    "alumniOf": {
+    "affiliation": {
       "@type": "CollegeOrUniversity",
       "name": "Babu Banarasi Das University"
     },
@@ -65,31 +62,13 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/src/cinematic.css">
-  <script type="module" src="/src/cinematic.jsx"></script>
-
-  <link rel="stylesheet" href="/src/main.css">
+  <link rel="stylesheet" href="./src/main.css">
+  <link rel="stylesheet" href="./src/studio.css">
 </head>
-
 <body>
-  <!-- Skip navigation for accessibility -->
-  <a class="skip-nav" href="#about">Skip to main content</a>
-
-  <div id="cinematic-bg-container"></div>
-  <div id="onboarding-container"></div>
-  <div id="custom-cursor-container"></div>
-
-  <!-- Progress -->
+  <a class="skip-nav" href="#main">Skip to content</a>
   <div id="prog"></div>
-
-  <!-- Canvas -->
-  <canvas id="canvas"></canvas>
-
-  <!-- Cursor glow -->
-  <div id="cursor"></div>
-
-  <!-- Back to top -->
-  <button id="btt" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top"><i
+  <button id="btt" onclick="scrollTo({top:0,behavior:'auto'})" aria-label="Back to top"><i
       class="fas fa-chevron-up"></i></button>
 
   <!-- ════════════════════════════════════════════
@@ -98,14 +77,12 @@
   <nav id="nav" role="navigation" aria-label="Main navigation">
     <a href="#hero" class="logo">SM<span style="color:var(--cyan)">.</span></a>
     <ul class="nav-ul">
+      <li><a href="#projects">Work</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#certifications">Certificates</a></li>
-      <li><a href="#resume">Resume</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact" class="nav-cta">Contact</a></li>
+      <li><a href="#skills">Toolkit</a></li>
+      <li><a href="#experience">Journey</a></li>
+      <li><a href="#resume">Résumé</a></li>
+      <li><a href="#contact" class="nav-cta">Get in touch ↗</a></li>
     </ul>
     <button class="burger" id="burger" onclick="toggleNav()" aria-label="Toggle mobile menu" aria-expanded="false"
       aria-controls="mobnav" type="button"><span></span><span></span><span></span></button>
@@ -125,163 +102,175 @@
   <!-- ════════════════════════════════════════════
      HERO
 ════════════════════════════════════════════ -->
+  
+  <main id="main">
   <section id="hero">
-    <div class="hero-glow"></div>
-    <div class="con">
-      <div class="hero-grid">
-
-        <!-- Left: Text -->
-        <div>
-          <div class="hero-badge"><span class="hdot"></span>Available for Backend &amp; AI Engineering Internships</div>
-          <h1 class="hero-name"><span class="grd">Shivansh</span><br>Mishra</h1>
-          <div class="hero-role">
-            I'm a <span class="tcyan" id="typed"></span><span class="tcur"></span>
-          </div>
-          <p class="hero-desc">
-            <strong style="color:var(--violet-l)">Backend AI &amp; Systems Engineer</strong> &mdash; Pre-final year B.Tech CSE (CGPA 8.0+).<br>
-            Architecting high-performance Python backends, in-memory stream pipelines, and Google Gemini AI integrations backed by <em style="color:var(--txt2)">live deployed applications</em> &mdash; FastAPI, SQLAlchemy 2.0 ORM, PostgreSQL, Pytest (38 tests). I build software that survives senior code reviews &mdash; <em style="color:var(--txt2)">immediately available.</em>
-          </p>
-          <div class="hero-btns">
-            <a href="#projects" class="btn-p" id="h-projects"><i class="fas fa-rocket"></i> View Projects</a>
-            <a href="resume-master.html" target="_blank" rel="noopener noreferrer" class="btn-o" id="h-resume"
-              style="border-color:rgba(124,58,237,.5);color:var(--violet-l);"
-              aria-label="View resume (opens in new tab, use Ctrl+P to save as PDF)"><i class="fas fa-file-alt"></i>
-              View Resume</a>
-            <a href="#contact" class="btn-o" id="h-contact"><i class="fas fa-envelope"></i> Get In Touch</a>
-          </div>
-          <div class="hero-socials">
-            <a href="https://www.linkedin.com/in/shivansh-mishra-132b97358" target="_blank" rel="noopener noreferrer"
-              class="spill" id="h-linkedin"><i class="fab fa-linkedin"></i> LinkedIn</a>
-            <a href="https://github.com/shivansh-mishraji" target="_blank" rel="noopener noreferrer" class="spill"
-              id="h-github"><i class="fab fa-github"></i> GitHub</a>
-            <a href="https://github.com/Shivanshmishra7275" target="_blank" rel="noopener noreferrer" class="spill"
-              id="h-github2"><i class="fab fa-github-alt"></i> Alt Account</a>
-            <a href="mailto:shivanshmishraji90@gmail.com" class="spill" id="h-email"><i class="fas fa-envelope"></i>
-              Email</a>
-            <a href="https://www.kaggle.com/shivansh7275" target="_blank" rel="noopener noreferrer" class="spill"
-              id="h-kaggle"><i class="fab fa-kaggle"></i> Kaggle</a>
-          </div>
+    <div class="con intro-grid">
+      <div>
+        <span class="open-to">Available for internships</span>
+        <h1>Shivansh<br><span>Mishra.</span></h1>
+        <div class="position">Backend &amp; AI Engineer</div>
+        <p>I build Python APIs and AI tools. My latest projects help students compare résumés with job descriptions and keep track of internship applications.</p>
+        <div class="actions">
+          <a href="#projects">Explore my work ↓</a>
+          <a href="#resume">View résumé ↗</a>
         </div>
-
-        <!-- Right: Photo -->
-        <div class="hero-photo-wrap">
-          <div style="position:relative;display:flex;align-items:center;justify-content:center;">
-            <div class="hero-orbit orbit1">
-              <div class="orbit-dot od1" style="top:0;left:50%;transform:translate(-50%,-50%)"></div>
-            </div>
-            <div class="hero-orbit orbit2">
-              <div class="orbit-dot od2" style="top:50%;left:100%;transform:translate(-50%,-50%)"></div>
-            </div>
-            <div class="hero-photo-ring">
-              <div class="hero-photo-inner">
-                <picture>
-                  <img src="./Passport_size_photo.jpeg" alt="Shivansh Mishra" loading="eager" decoding="async"
-                    style="object-fit:cover;object-position:top;"
-                    onerror="this.style.display='none';this.parentElement.parentElement.querySelector('.ph-fallback').style.display='flex'">
-                </picture>
-                <div class="ph-fallback" style="display:none">🧑‍💻</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-    <div class="scroll-hint">
-      <div class="smouse"></div><span>SCROLL</span>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════════
-     ABOUT
-════════════════════════════════════════════ -->
-  <section id="about" tabindex="-1">
-    <div class="con">
-      <div class="about-grid">
-        <div class="rvl">
-          <span class="lbl">// about me</span>
-          <h2 class="ttl">Architecting resilient backend systems. Integrating AI models at production scale.</h2>
-          <div class="about-text">
-            <p>I'm <span class="hi">Shivansh Mishra</span>, a pre-final year B.Tech CSE student at BBD University,
-              Lucknow, specializing in <span class="hi">Cloud Computing &amp; Machine Learning</span>.</p>
-            <p>I specialize in building <span class="hi">high-throughput Python backends</span>, asynchronous APIs, and real-time AI integrations &mdash; backed by <span class="hi">10+ live deployed systems</span>
-              accessible publicly. Deeply grounded in <span class="hi">Data Structures, Algorithms (LeetCode/HackerRank), SQL ACID internals, and Pytest test automation</span>. <em style="color:var(--cyan)">Production software built to survive senior engineering code reviews.</em></p>
-          </div>
-          <div class="focus-list">
-            <div class="fl-item"><span class="fl-icon">🎯</span><span><strong style="color:var(--txt)">What I bring as a
-                  fresher:</strong> Production-first backend engineering mindset proven by 10+ live deployed systems, 8.0+ CGPA, active LeetCode &amp; HackerRank problem-solving, strong systems thinking, and zero-compromise code correctness.</span></div>
-            <div class="fl-item"><span class="fl-icon">🤖</span><span><strong style="color:var(--txt)">Skills I apply in
-                  practice:</strong> FastAPI (Async REST) &middot; SQLAlchemy 2.0 ORM &middot; Google Gemini 2.5 Flash API &middot; PyMuPDF In-Memory Streams &middot; PostgreSQL &middot; ACID Transactions &middot; Pytest (38 Tests) &middot; Docker &middot; Git</span></div>
-            <div class="fl-item"><span class="fl-icon">⚡</span><span><strong style="color:var(--txt)">How I
-                  build:</strong> I own system architecture and code correctness &mdash; data streams, API contracts, session lifecycles, and failure recovery.
-                I use <em style="color:var(--cyan)">AI-assisted pair programming</em> for velocity, but the <em>architecture,
-                  debugging, and code quality</em> is rigorously mine.</span></div>
-            <div class="fl-item"><span class="fl-icon">📈</span><span><strong style="color:var(--txt)">Target
-                  roles:</strong> Backend AI Engineer &middot; Python Backend Developer &middot; AI Systems Engineer &mdash; open to remote or on-site.</span></div>
-          </div>
-          <div class="contact-chips">
-            <span class="cchip"><span class="ic"><i class="fas fa-map-marker-alt"></i></span>Lucknow, UP · Remote OK</span>
-            <span class="cchip"
-              style="background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.2);color:var(--green)"><span
-                class="ic"><i class="fas fa-graduation-cap"></i></span>CGPA 8.0+</span>
-            <a href="https://leetcode.com/u/Shivansh-123/" target="_blank" rel="noopener noreferrer" class="cchip"
-              style="background:rgba(255,161,22,.08);border-color:rgba(255,161,22,.25);color:#ffa116" id="about-leetcode"><span
-                class="ic"><i class="fas fa-code"></i></span>LeetCode (Shivansh-123)</a>
-            <a href="https://www.hackerrank.com/profile/shivanshmishra83" target="_blank" rel="noopener noreferrer" class="cchip"
-              style="background:rgba(46,200,102,.08);border-color:rgba(46,200,102,.25);color:#2ec866" id="about-hackerrank"><span
-                class="ic"><i class="fab fa-hackerrank"></i></span>HackerRank (@shivanshmishra83)</a>
-            <a href="mailto:shivanshmishraji90@gmail.com" class="cchip" id="about-mail"><span class="ic"><i
-                  class="fas fa-envelope"></i></span>shivanshmishraji90@gmail.com</a>
-            <a href="tel:+919651165190" class="cchip" id="about-phone"><span class="ic"><i
-                  class="fas fa-phone"></i></span>+91 9651165190</a>
-            <a href="https://www.kaggle.com/shivansh7275" target="_blank" rel="noopener noreferrer" class="cchip"
-              style="background:rgba(32,155,216,.08);border-color:rgba(32,155,216,.25);color:#20b2aa"><span
-                class="ic"><i class="fab fa-kaggle"></i></span>Kaggle Profile</a>
-          </div>
-        </div>
-
-        <div class="rvr">
-          <div class="stats-g">
-            <div class="scard">
-              <div class="snum" data-count="10">0</div>
-              <div class="slbl">Live Projects</div>
-            </div>
-            <div class="scard">
-              <div class="snum" data-count="8">0</div>
-              <div class="slbl">CGPA (out of 10)</div>
-            </div>
-            <div class="scard">
-              <div class="snum" data-count="15">0</div>
-              <div class="slbl">Technologies</div>
-            </div>
-            <div class="scard">
-              <div class="snum" data-count="2">0</div>
-              <div class="slbl">Events / Pitches</div>
-            </div>
-          </div>
-
-          <!-- GitHub Activity Stats -->
-          <div class="gh-stats rv" style="transition-delay:.3s">
-            <img
-              src="https://github-readme-stats-fast.vercel.app/api?username=shivansh-mishraji&show_icons=true&theme=transparent&title_color=a78bfa&icon_color=06b6d4&text_color=94a3b8&border_color=ffffff15&hide_border=false&hide_rank=true&hide=issues,prs"
-              alt="Shivansh's GitHub Stats" loading="lazy" width="400" height="165">
-            <img
-              src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=shivansh-mishraji&layout=compact&theme=transparent&title_color=a78bfa&text_color=94a3b8&border_color=ffffff15&hide=javascript,html,css,batchfile&custom_title=Core%20ML%20Languages"
-              alt="Core ML Languages" loading="lazy" width="400" height="165" style="margin-bottom: 1rem;">
-            <img
-              src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=shivansh-mishraji&layout=compact&theme=transparent&title_color=a78bfa&text_color=94a3b8&border_color=ffffff15&hide=jupyter%20notebook,python,c,sql&custom_title=Vibe-Coded%20Web%20%26%20Mobile%20Stack"
-              alt="Vibe-Coded Web & Mobile Stack" loading="lazy" width="400" height="165">
-          </div>
-
+        <div class="channels">
+          <a aria-label="GitHub" href="https://github.com/Shivansh-mishraji"><i class="fab fa-github"></i></a>
+          <a aria-label="LinkedIn" href="https://www.linkedin.com/in/shivansh-mishra-132b97358/"><i class="fab fa-linkedin"></i></a>
+          <a aria-label="Email" href="mailto:shivanshmishraji90@gmail.com"><i class="fas fa-envelope"></i></a>
+          <span>Lucknow, India</span>
         </div>
       </div>
+      <figure class="sculpture">
+        <img src="./Passport_size_photo.jpeg" alt="Shivansh Mishra">
+        <canvas aria-label="3D trefoil knot. Drag or use arrow keys to rotate."></canvas>
+        <figcaption><span>Torus knot / 3D study</span>Drag to rotate <button type="button" aria-label="Pause rotation">Ⅱ</button></figcaption>
+      </figure>
     </div>
   </section>
-
-  <!-- ════════════════════════════════════════════
-     SKILLS
-════════════════════════════════════════════ -->
-  <section id="skills">
+  <div class="strip">
+    <div class="con">
+      <a href="#about"><img src="./Passport_size_photo.jpeg" width="44" height="44" alt=""><span><small>Profile</small>Meet Shivansh ↗</span></a>
+      <a href="#education"><span><small>Education</small>B.Tech · CSE</span></a>
+      <a href="#skills"><span><small>Specialization</small>Cloud &amp; Machine Learning</span></a>
+      <a href="#archive"><span><small>On GitHub</small>25 public repositories ↗</span></a>
+    </div>
+  </div>
+  <section id="projects">
+    <div class="con">
+      <span class="lbl">Project showcase</span>
+      <h2 class="ttl">Selected work.</h2>
+      <div class="builds">
+        <article>
+          <div class="art doc" aria-hidden="true"><i class="fas fa-file-alt"></i></div>
+          <small>AI engineering</small>
+          <h3>AI Resume Analyzer</h3>
+          <p>Compare a résumé with a job description, find missing skills and export an ATS report.</p>
+          <div class="references"><a href="https://ai-powered-resume-analyzer-pi.vercel.app/" aria-label="Open AI-Powered-Resume-Analyzer">Live app ↗</a>
+          <a href="https://github.com/Shivansh-mishraji/AI-Powered-Resume-Analyzer" aria-label="Source for AI-Powered-Resume-Analyzer">Source ↗</a></div>
+        </article>
+        <article>
+          <div class="art space" aria-hidden="true"></div>
+          <small>Learning platform</small>
+          <h3>DevOrbit</h3>
+          <p>Explore a galaxy of engineering skills, branching lessons and interview practice.</p>
+          <div class="references"><a href="https://devorbit-theta.vercel.app/" aria-label="Open devorbit">Live app ↗</a>
+          <a href="https://github.com/Shivansh-mishraji/devorbit" aria-label="Source for devorbit">Source ↗</a></div>
+        </article>
+        <article>
+          <div class="art cli" aria-hidden="true"><i class="fas fa-terminal"></i></div>
+          <small>Python development</small>
+          <h3>PlaceTrack</h3>
+          <p>Track internship applications in a Python CLI that validates dates, statuses and required fields.</p>
+          <div class="references">
+          <a href="https://github.com/Shivansh-mishraji/PlaceTrack" aria-label="Source for PlaceTrack">Source ↗</a></div>
+        </article>
+      </div>
+      <details class="index" id="archive" open>
+        <summary>Browse the project index</summary>
+        <input type="search" aria-label="Search projects" placeholder="Search by project, technology or topic">
+        <output aria-live="polite"></output>
+        <ul>
+          <li><strong>PlaceTrack<span>Python CLI for tracking internship and job applications</span></strong>
+          
+          <a href="https://github.com/Shivansh-mishraji/PlaceTrack" aria-label="Source for PlaceTrack">Source ↗</a></li>
+          <li><strong>devorbit<span>Interactive skill galaxy for backend and SDE interview preparation</span></strong>
+          <a href="https://devorbit-theta.vercel.app/" aria-label="Open devorbit">Live app ↗</a>
+          <a href="https://github.com/Shivansh-mishraji/devorbit" aria-label="Source for devorbit">Source ↗</a></li>
+          <li><strong>AI-Powered-Resume-Analyzer<span>FastAPI, React and multi-provider AI with rule-based fallback scoring</span></strong>
+          <a href="https://ai-powered-resume-analyzer-pi.vercel.app/" aria-label="Open AI-Powered-Resume-Analyzer">Live app ↗</a>
+          <a href="https://github.com/Shivansh-mishraji/AI-Powered-Resume-Analyzer" aria-label="Source for AI-Powered-Resume-Analyzer">Source ↗</a></li>
+          <li><strong>infinity-transmigrator<span>TypeScript life simulation with branching timelines and saved journeys, in development</span></strong>
+          
+          <a href="https://github.com/Shivansh-mishraji/infinity-transmigrator" aria-label="Source for infinity-transmigrator">Source ↗</a></li>
+          <li><strong>Python-Learning-Journey<span>Python, FastAPI, SQLAlchemy, Alembic migrations and API tests</span></strong>
+          
+          <a href="https://github.com/Shivansh-mishraji/Python-Learning-Journey" aria-label="Source for Python-Learning-Journey">Source ↗</a></li>
+          <li><strong>Typing-Speed-Test<span>TypeMaster Pro measures typing speed and accuracy</span></strong>
+          <a href="https://typing-speed-test-two-eta.vercel.app/" aria-label="Open Typing-Speed-Test">Live app ↗</a>
+          <a href="https://github.com/Shivansh-mishraji/Typing-Speed-Test" aria-label="Source for Typing-Speed-Test">Source ↗</a></li>
+          <li><strong>Text-to-Handwriting-converter<span>Handwriting-style images with custom fonts</span></strong>
+          <a href="https://shivansh-mishraji.github.io/Text-to-Handwriting-converter/" aria-label="Open Text-to-Handwriting-converter">Live app ↗</a>
+          <a href="https://github.com/Shivansh-mishraji/Text-to-Handwriting-converter" aria-label="Source for Text-to-Handwriting-converter">Source ↗</a></li>
+          <li><strong>BankChurners-DataAnalyzer<span>Python analysis of bank customer churn</span></strong>
+          <a href="https://bank-churners-data-analyzer.vercel.app/" aria-label="Open BankChurners-DataAnalyzer">Live app ↗</a>
+          <a href="https://github.com/Shivansh-mishraji/BankChurners-DataAnalyzer" aria-label="Source for BankChurners-DataAnalyzer">Source ↗</a></li>
+          <li><strong>customer-churn-prediction<span>Customer churn prediction with machine learning</span></strong>
+          
+          <a href="https://github.com/Shivansh-mishraji/customer-churn-prediction" aria-label="Source for customer-churn-prediction">Source ↗</a></li>
+          <li><strong>FastApi-Practice<span>Python API development exercises</span></strong>
+          
+          <a href="https://github.com/Shivansh-mishraji/FastApi-Practice" aria-label="Source for FastApi-Practice">Source ↗</a></li>
+          <li><strong>fastapi-learning<span>CRUD, authentication, WebSockets and LLM integration</span></strong>
+          
+          <a href="https://github.com/Shivansh-mishraji/fastapi-learning" aria-label="Source for fastapi-learning">Source ↗</a></li>
+          <li><strong>house-price-prediction<span>Python regression with scikit-learn</span></strong>
+          
+          <a href="https://github.com/Shivansh-mishraji/house-price-prediction" aria-label="Source for house-price-prediction">Source ↗</a></li>
+          <li><strong>unemployment-analysis<span>Indian unemployment analysis and forecasting with Python and ML</span></strong>
+          
+          <a href="https://github.com/Shivansh-mishraji/unemployment-analysis" aria-label="Source for unemployment-analysis">Source ↗</a></li>
+          <li><strong>ML-Career-Roadmap<span>Interactive roadmap for data science and machine learning</span></strong>
+          <a href="https://ml-career-roadmap.vercel.app/" aria-label="Open ML-Career-Roadmap">Live app ↗</a>
+          <a href="https://github.com/Shivansh-mishraji/ML-Career-Roadmap" aria-label="Source for ML-Career-Roadmap">Source ↗</a></li>
+          <li><strong>password-generator<span>Password generation web app</span></strong>
+          <a href="https://random-password-generator-by-shivansh-mishra.vercel.app/" aria-label="Open password-generator">Live app ↗</a>
+          <a href="https://github.com/Shivansh-mishraji/password-generator" aria-label="Source for password-generator">Source ↗</a></li>
+          <li><strong>FastAPI-Basic-CRUD-Project-From-Scratch<span>Introductory API project</span></strong>
+          
+          <a href="https://github.com/Shivansh-mishraji/FastAPI-Basic-CRUD-Project-From-Scratch" aria-label="Source for FastAPI-Basic-CRUD-Project-From-Scratch">Source ↗</a></li>
+          <li><strong>Car-Price-Prediction-with-Machine-Learning<span>Used-car price regression and model selection</span></strong>
+          <a href="https://car-price-prediction-with-machine-l.vercel.app/" aria-label="Open Car-Price-Prediction-with-Machine-Learning">Live app ↗</a>
+          <a href="https://github.com/Shivansh-mishraji/Car-Price-Prediction-with-Machine-Learning" aria-label="Source for Car-Price-Prediction-with-Machine-Learning">Source ↗</a></li>
+          <li><strong>fastapi-aiml-deep-dive<span>FastAPI practice for AI and ML engineering</span></strong>
+          
+          <a href="https://github.com/Shivansh-mishraji/fastapi-aiml-deep-dive" aria-label="Source for fastapi-aiml-deep-dive">Source ↗</a></li>
+          <li><strong>fastapi-ml-predictor<span>Machine learning inference with FastAPI</span></strong>
+          
+          <a href="https://github.com/Shivansh-mishraji/fastapi-ml-predictor" aria-label="Source for fastapi-ml-predictor">Source ↗</a></li>
+          <li><strong>neetcode-submissions<span>Solutions to algorithm problems</span></strong>
+          
+          <a href="https://github.com/Shivansh-mishraji/neetcode-submissions" aria-label="Source for neetcode-submissions">Source ↗</a></li>
+          <li><strong>Unemployment-Analysis-with-Python<span>Data exploration and visualization</span></strong>
+          <a href="https://unemployment-analysis-with-python-ivory.vercel.app/" aria-label="Open Unemployment-Analysis-with-Python">Live app ↗</a>
+          <a href="https://github.com/Shivansh-mishraji/Unemployment-Analysis-with-Python" aria-label="Source for Unemployment-Analysis-with-Python">Source ↗</a></li>
+          <li><strong>Iris-Flower-Classification-<span>Supervised classification of iris species</span></strong>
+          <a href="https://iris-flower-classification-alpha.vercel.app/" aria-label="Open Iris-Flower-Classification-">Live app ↗</a>
+          <a href="https://github.com/Shivansh-mishraji/Iris-Flower-Classification-" aria-label="Source for Iris-Flower-Classification-">Source ↗</a></li>
+          <li><strong>house-price-prediction-app<span>End-to-end house price prediction and Streamlit app</span></strong>
+          
+          <a href="https://github.com/Shivansh-mishraji/house-price-prediction-app" aria-label="Source for house-price-prediction-app">Source ↗</a></li>
+          <li><strong>Portfolio-Website<span>Portfolio source and printable résumés</span></strong>
+          
+          <a href="https://github.com/Shivansh-mishraji/Portfolio-Website" aria-label="Source for Portfolio-Website">Source ↗</a></li>
+          <li><strong>Shivansh-mishraji<span>GitHub profile and learning progress</span></strong>
+          
+          <a href="https://github.com/Shivansh-mishraji/Shivansh-mishraji" aria-label="Source for Shivansh-mishraji">Source ↗</a></li>
+          <li><strong>Contact Forge<span>Local-first Android contact manager</span></strong>
+          <a href="https://contactforge-cloud-web.vercel.app/" aria-label="Open Contact Forge">Live app ↗</a>
+          </li>
+          <li><strong>Nyaya Mitra<span>Legal-access concept presented at ENTREPRENIA 2025, including a proposed emergency mode</span></strong>
+          
+          </li>
+        </ul>
+      </details>
+    </div>
+  </section>
+  <section id="about">
+    <div class="con story">
+      <img src="./Passport_size_photo.jpeg" width="1024" height="1280" alt="Shivansh Mishra">
+      <div>
+        <span class="lbl">About me</span>
+        <h2 class="ttl">Behind the code.</h2>
+        <p>I’m Shivansh, a third-year Computer Science and Engineering student at Babu Banarasi Das University in Lucknow. I specialize in Cloud Computing and Machine Learning and have a CGPA of 8.0+.</p>
+        <p>I like tracing a request from a FastAPI endpoint to the database and back. In PlaceTrack, I’m starting with a command-line tracker and working toward persistent storage and a web API.</p>
+        <p>My current focus is testing Python APIs, working with SQLAlchemy and Alembic, and building reliable fallbacks for AI applications.</p>
+        <a href="tel:+919651165190">+91 96511 65190</a> · <a href="#contact">Contact me ↗</a>
+      </div>
+    </div>
+  </section>
+<section id="skills">
     <div class="con">
       <div class="rv">
         <span class="lbl">// expertise</span>
@@ -416,593 +405,56 @@
       </div>
     </div>
   </section>
-
-  <!-- ════════════════════════════════════════════
-     PROJECTS
-════════════════════════════════════════════ -->
-  <section id="projects">
-    <div class="con">
-      <div class="rv">
-        <span class="lbl">// work</span>
-        <h2 class="ttl">Projects &amp; Builds</h2>
-        <p class="sub">From ML models to live deployed products — everything I've shipped.</p>
-      </div>
-      <div class="proj-grid">
-
-        <!-- ★ FLAGSHIP HERO PROJECT: AI-Powered Resume Analyzer -->
-        <div class="pcard flagship-card rv" style="grid-column: 1 / -1; border-color: rgba(6,182,212,.4); background: radial-gradient(circle at top left, rgba(6,182,212,.08), rgba(124,58,237,.04) 50%, var(--card)); transition-delay:.02s;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; margin-bottom:.75rem;">
-            <span class="pbadge" style="background:rgba(6,182,212,.15); color:var(--cyan); border:1px solid rgba(6,182,212,.4); font-weight:700; font-family:var(--mono); font-size:.7rem; padding:.25rem .75rem; border-radius:50px;">★ FLAGSHIP PRODUCTION SYSTEM</span>
-            <span style="font-family:var(--mono); font-size:.75rem; color:var(--green); display:flex; align-items:center; gap:.4rem; font-weight:600;"><i class="fas fa-check-double"></i> 38 Pytest Unit Tests Passing &middot; Zero-Disk I/O</span>
-          </div>
-          <div class="picon" style="background:linear-gradient(135deg,rgba(6,182,212,.25),rgba(124,58,237,.2))">⚡</div>
-          <h3 class="ptitle" style="font-size:1.4rem; font-weight:700; margin-bottom:.4rem; color:var(--txt);">AI-Powered Resume Analyzer &amp; ATS Semantic Engine</h3>
-          <p class="pimpact" style="color:var(--cyan); font-weight:600; font-size:.95rem;">💡 High-concurrency ATS intelligence engine extracting deep candidate-job alignment in &lt;1.8s.</p>
-          <p class="pdesc" style="font-size:.92rem; line-height:1.75; color:var(--txt2); margin-bottom:1.25rem;">
-            Production-grade candidate intelligence system architected with <strong>FastAPI</strong>, <strong>Google Gemini 2.5 Flash</strong>, and <strong>React 19 / Vite</strong>. Features in-memory streaming PDF binary extraction via <strong>PyMuPDF</strong> (<code style="color:var(--cyan);font-family:var(--mono);font-size:.85em;">fitz.open(stream=..., filetype='pdf')</code> &mdash; 0 temporary disk I/O), a zero-data-retention BYOK (Bring-Your-Own-Key) security architecture, and a deterministic AST rule-engine fallback guaranteeing mathematically bounded $[0, 100]\%$ ATS scoring. Built and verified with <strong>38 automated Pytest test cases</strong>.
-          </p>
-          <div class="ptags" style="margin-bottom:1.5rem;">
-            <span class="ptag" style="border-color:rgba(6,182,212,0.4); color:var(--cyan); font-weight:600;">FastAPI (Async REST)</span>
-            <span class="ptag" style="border-color:rgba(167,139,250,0.4); color:var(--violet-l); font-weight:600;">Google Gemini 2.5 Flash</span>
-            <span class="ptag">PyMuPDF Stream Engine</span>
-            <span class="ptag">Zero-Disk Footprint</span>
-            <span class="ptag">BYOK Security</span>
-            <span class="ptag">React 19 &amp; Vite</span>
-            <span class="ptag">38 Unit Tests (Pytest)</span>
-            <span class="ptag">Vercel Deployed</span>
-          </div>
-          <div class="plinks" style="gap:1rem;">
-            <a href="https://ai-powered-resume-analyzer-pi.vercel.app/" target="_blank" rel="noopener noreferrer"
-              class="plk plk-p" id="proj-resume-analyzer-live" style="background:linear-gradient(135deg,var(--cyan),var(--violet)); color:#fff; font-weight:600; padding:.65rem 1.4rem; box-shadow:0 0 18px rgba(6,182,212,.3);"><i class="fas fa-external-link-alt"></i> Live App</a>
-            <a href="https://github.com/Shivansh-mishraji/AI-Powered-Resume-Analyzer.git" target="_blank"
-              rel="noopener noreferrer" class="plk plk-g" id="proj-resume-analyzer-gh" style="padding:.65rem 1.4rem;"><i class="fab fa-github"></i> Architecture &amp; Tests</a>
-          </div>
-        </div>
-
-        <!-- ★ FEATURED: Nyaya Mitra -->
-        <div class="pcard rv" style="transition-delay:.04s;border-color:rgba(124,58,237,.35)">
-          <span class="pbadge badge-ai">AI PRODUCT</span>
-          <div class="picon" style="background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(236,72,153,.1))">⚖️</div>
-          <h3 class="ptitle">Nyaya Mitra — AI Legal Super-App</h3>
-          <p class="pimpact">💡 Problem: Legal help is inaccessible to 90% of India's population due to cost &amp;
-            complexity.</p>
-          <p class="pdesc">AI-first legal accessibility platform with a "Raksha Mode" emergency logic system.
-            Demonstrates product thinking, system architecture, and AI-first design for high-impact social problems.
-            Pitched at ENTREPRENIA 2025.</p>
-          <div class="ptags"><span class="ptag">AI Product</span><span class="ptag">System Design</span><span
-              class="ptag">Legal Tech</span><span class="ptag">Vibe Coding</span></div>
-          <div class="plinks">
-            <span class="plk"
-              style="background:rgba(124,58,237,.12);color:var(--violet-l);border-radius:50px;cursor:default;border:1px solid rgba(124,58,237,.2)"><i
-                class="fas fa-code-branch"></i> In Development</span>
-          </div>
-        </div>
-
-        <!-- ★ FEATURED: Contact Forge -->
-        <div class="pcard rv" style="transition-delay:.06s;border-color:rgba(16,185,129,.25)">
-          <span class="pbadge badge-live">LIVE</span>
-          <div class="picon" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(6,182,212,.1))">☁️</div>
-          <h3 class="ptitle">Contact Forge — Cloud Web App</h3>
-          <p class="pimpact">💡 Shipped a functional cloud web application.</p>
-          <p class="pdesc">A robust cloud-hosted web application deployed on Vercel. Demonstrates modern web development
-            workflows, cloud deployment, and creating functional, user-centric interfaces.</p>
-          <div class="ptags"><span class="ptag">Web App</span><span class="ptag">Cloud</span><span
-              class="ptag">Vercel</span></div>
-          <div class="plinks">
-            <a href="https://contactforge-cloud-web.vercel.app/" target="_blank" rel="noopener noreferrer"
-              class="plk plk-p"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-          </div>
-        </div>
-
-        <!-- ★ FEATURED: ML Career Roadmap -->
-        <div class="pcard rv" style="transition-delay:.07s;border-color:rgba(234,179,8,.25)">
-          <span class="pbadge badge-live">LIVE</span>
-          <div class="picon" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(124,58,237,.1))">🗺️
-          </div>
-          <h3 class="ptitle">ML Career Roadmap — Learning Guide</h3>
-          <p class="pimpact">💡 A comprehensive guide for aspiring ML engineers.</p>
-          <p class="pdesc">Structured roadmap covering fundamentals, projects, tools, and career paths for data science
-            and machine learning. Built to help others navigate the complex AI ecosystem.</p>
-          <div class="ptags"><span class="ptag">Documentation</span><span class="ptag">Learning Guide</span><span
-              class="ptag">ML</span><span class="ptag">Career</span></div>
-          <div class="plinks">
-            <a href="https://ml-career-roadmap.vercel.app/" target="_blank" rel="noopener noreferrer" class="plk plk-p"
-              id="proj-roadmap-live"><i class="fas fa-external-link-alt"></i> Live Guide</a>
-            <a href="https://github.com/shivansh-mishraji/ML-Career-Roadmap" target="_blank" rel="noopener noreferrer"
-              class="plk plk-g" id="proj-roadmap-gh"><i class="fab fa-github"></i> View Guide</a>
-          </div>
-        </div>
-
-        <!-- ★ FEATURED: BankChurners -->
-        <div class="pcard rv" style="transition-delay:.08s;border-color:rgba(236,72,153,.25)">
-          <span class="pbadge badge-live">LIVE</span>
-          <div class="picon" style="background:linear-gradient(135deg,rgba(236,72,153,.15),rgba(124,58,237,.1))">💳
-          </div>
-          <h3 class="ptitle">BankChurners — Customer Churn Analysis</h3>
-          <p class="pimpact">💡 Analyzed 10,000+ customer records to identify who leaves a bank and why.</p>
-          <p class="pdesc">Full EDA on real banking dataset: churn segmentation, correlation heatmaps, feature
-            importance ranking, and retention strategy recommendations. Deployed as an interactive web report.</p>
-          <div class="ptags"><span class="ptag">Python</span><span class="ptag">Pandas</span><span
-              class="ptag">Seaborn</span><span class="ptag">EDA</span><span class="ptag">10K+ Records</span></div>
-          <div class="plinks">
-            <a href="https://bank-churners-data-analyzer.vercel.app/" target="_blank" rel="noopener noreferrer"
-              class="plk plk-p" id="proj-bank-live"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-            <a href="https://github.com/shivansh-mishraji/BankChurners-DataAnalyzer" target="_blank"
-              rel="noopener noreferrer" class="plk plk-g" id="proj-bank-gh"><i class="fab fa-github"></i> Code</a>
-          </div>
-        </div>
-
-        <!-- ★ FEATURED: House Price Prediction -->
-        <div class="pcard rv" style="transition-delay:.12s;border-color:rgba(6,182,212,.25)">
-          <span class="pbadge badge-live">LIVE</span>
-          <div class="picon" style="background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(6,182,212,.1))">🏠</div>
-          <h3 class="ptitle">House Price Prediction — End-to-End ML</h3>
-          <p class="pimpact">💡 Full pipeline: raw data → trained model → live Streamlit app in production.</p>
-          <p class="pdesc">Complete ML pipeline from data cleaning through EDA, feature selection, multiple regression
-            models, cross-validation, to a deployed Streamlit app serving real-time predictions. Best model selected by
-            RMSE + R².</p>
-          <div class="ptags"><span class="ptag">Python</span><span class="ptag">Scikit-Learn</span><span
-              class="ptag">Pandas</span><span class="ptag">Streamlit</span><span class="ptag">Vercel</span></div>
-          <div class="plinks">
-            <a href="https://house-price-prediction-app-tau.vercel.app" target="_blank" rel="noopener noreferrer"
-              class="plk plk-p" id="proj-house-live"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-            <a href="https://github.com/shivansh-mishraji/house-price-prediction-app" target="_blank"
-              rel="noopener noreferrer" class="plk plk-g" id="proj-house-gh"><i class="fab fa-github"></i> Code</a>
-          </div>
-        </div>
-
-        <!-- Car Price Prediction -->
-        <div class="pcard rv" style="transition-delay:.16s">
-          <span class="pbadge badge-live">LIVE</span>
-          <div class="picon" style="background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(236,72,153,.1))">🚗
-          </div>
-          <h3 class="ptitle">Car Price Prediction — GridSearchCV</h3>
-          <p class="pimpact">💡 Compared 4 regression algorithms with 5-fold CV to find optimal used-car pricing model.
-          </p>
-          <p class="pdesc">Feature engineering on structured auto data (mileage decay, age curves, brand encoding).
-            GridSearchCV hyperparameter tuning. Documented model selection rationale with residual plots.</p>
-          <div class="ptags"><span class="ptag">Python</span><span class="ptag">Scikit-Learn</span><span
-              class="ptag">GridSearchCV</span><span class="ptag">Regression</span></div>
-          <div class="plinks">
-            <a href="https://car-price-prediction-with-machine-l.vercel.app/" target="_blank" rel="noopener noreferrer"
-              class="plk plk-p" id="proj-car-live"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-            <a href="https://github.com/Shivansh-mishraji/Car-Price-Prediction-with-Machine-Learning" target="_blank"
-              rel="noopener noreferrer" class="plk plk-g" id="proj-car-gh"><i class="fab fa-github"></i> Code</a>
-          </div>
-        </div>
-
-        <!-- Unemployment Analysis -->
-        <div class="pcard rv" style="transition-delay:.20s">
-          <span class="pbadge badge-live">LIVE</span>
-          <div class="picon" style="background:linear-gradient(135deg,rgba(6,182,212,.15),rgba(124,58,237,.1))">📈</div>
-          <h3 class="ptitle">Unemployment Trends — Data Storytelling</h3>
-          <p class="pimpact">💡 Turned raw government data into clear visual narratives for decision-making.</p>
-          <p class="pdesc">Temporal trend analysis, regional unemployment comparisons, and policy-relevant insights
-            derived from real open datasets. Demonstrates data storytelling and business-framed reporting skills.</p>
-          <div class="ptags"><span class="ptag">Python</span><span class="ptag">Pandas</span><span
-              class="ptag">NumPy</span><span class="ptag">Matplotlib</span><span class="ptag">EDA</span></div>
-          <div class="plinks">
-            <a href="https://unemployment-analysis-with-python-ivory.vercel.app/" target="_blank"
-              rel="noopener noreferrer" class="plk plk-p" id="proj-unemp-live"><i class="fas fa-external-link-alt"></i>
-              Live Demo</a>
-            <a href="https://github.com/shivansh-mishraji/CodeAlpha_Unemployment-Analysis-with-Python" target="_blank"
-              rel="noopener noreferrer" class="plk plk-g" id="proj-unemp-gh"><i class="fab fa-github"></i> Code</a>
-          </div>
-        </div>
-
-
-        <!-- Collapsible Drawer for Foundational / Early Exploration Builds -->
-        <details class="more-projects-drawer">
-          <summary class="more-projects-btn">
-            <span><i class="fas fa-layer-group" style="color:var(--cyan)"></i> View Additional Foundational Builds &amp; Tools (4)</span>
-          </summary>
-          <div class="more-projects-grid">
-            <!-- Iris Classification -->
-            <div class="pcard" style="border-color:rgba(255,255,255,.08);">
-              <span class="pbadge badge-live">LIVE</span>
-              <div class="picon" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(6,182,212,.1))">🌸</div>
-              <h3 class="ptitle">Iris Classification — Multi-Model Benchmark</h3>
-              <p class="pdesc">Comparative ML study benchmarking KNN, SVM, Decision Trees &amp; Logistic Regression with decision boundaries.</p>
-              <div class="ptags"><span class="ptag">Python</span><span class="ptag">Scikit-Learn</span><span class="ptag">Classification</span></div>
-              <div class="plinks">
-                <a href="https://iris-flower-classification-tan.vercel.app/" target="_blank" rel="noopener noreferrer"
-                  class="plk plk-p" id="proj-iris-live"><i class="fas fa-external-link-alt"></i> Demo</a>
-                <a href="https://github.com/shivansh-mishraji/CodeAlpha_-Iris-Flower-Classification-" target="_blank"
-                  rel="noopener noreferrer" class="plk plk-g" id="proj-iris-gh"><i class="fab fa-github"></i> Code</a>
-              </div>
-            </div>
-
-            <!-- Text to Handwriting -->
-            <div class="pcard" style="border-color:rgba(255,255,255,.08);">
-              <span class="pbadge badge-live">LIVE</span>
-              <div class="picon" style="background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(16,185,129,.1))">✍️</div>
-              <h3 class="ptitle">Text-to-Handwriting Converter</h3>
-              <p class="pdesc">Web utility converting typed text to handwritten styling via Canvas API and custom font synthesis.</p>
-              <div class="ptags"><span class="ptag">JavaScript</span><span class="ptag">Canvas API</span><span class="ptag">Web Tool</span></div>
-              <div class="plinks">
-                <a href="https://shivansh-mishraji.github.io/Text-to-Handwriting-converter/" target="_blank"
-                  rel="noopener noreferrer" class="plk plk-p" id="proj-handwrite-live"><i class="fas fa-external-link-alt"></i> Demo</a>
-                <a href="https://github.com/shivansh-mishraji/Text-to-Handwriting-converter" target="_blank"
-                  rel="noopener noreferrer" class="plk plk-g" id="proj-handwrite-gh"><i class="fab fa-github"></i> Code</a>
-              </div>
-            </div>
-
-            <!-- Password Generator -->
-            <div class="pcard" style="border-color:rgba(255,255,255,.08);">
-              <span class="pbadge badge-live">LIVE</span>
-              <div class="picon" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(6,182,212,.1))">🔑</div>
-              <h3 class="ptitle">Secure Password Generator</h3>
-              <p class="pdesc">Cryptographically secure password generator web application with entropy parameterization.</p>
-              <div class="ptags"><span class="ptag">Python</span><span class="ptag">Flask</span><span class="ptag">Security</span></div>
-              <div class="plinks">
-                <a href="https://random-password-generator-by-shivansh-mishra.vercel.app/" target="_blank"
-                  rel="noopener noreferrer" class="plk plk-p" id="proj-password-live"><i class="fas fa-external-link-alt"></i> Demo</a>
-                <a href="https://github.com/shivansh-mishraji/password-generator" target="_blank" rel="noopener noreferrer"
-                  class="plk plk-g" id="proj-password-gh"><i class="fab fa-github"></i> Code</a>
-              </div>
-            </div>
-
-            <!-- Typing Speed Test -->
-            <div class="pcard" style="border-color:rgba(255,255,255,.08);">
-              <span class="pbadge badge-live">LIVE</span>
-              <div class="picon" style="background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(236,72,153,.1))">⌨️</div>
-              <h3 class="ptitle">TypeMaster Pro</h3>
-              <p class="pdesc">Interactive typing speed benchmark with WPM analytics and keystroke telemetry in Vanilla JS.</p>
-              <div class="ptags"><span class="ptag">JavaScript</span><span class="ptag">Analytics</span><span class="ptag">Web App</span></div>
-              <div class="plinks">
-                <a href="https://typing-speed-test-two-eta.vercel.app/" target="_blank" rel="noopener noreferrer"
-                  class="plk plk-p" id="proj-typing-live"><i class="fas fa-external-link-alt"></i> Demo</a>
-                <a href="https://github.com/shivansh-mishraji/Typing-Speed-Test" target="_blank" rel="noopener noreferrer"
-                  class="plk plk-g" id="proj-typing-gh"><i class="fab fa-github"></i> Code</a>
-              </div>
-            </div>
-          </div>
-        </details>
-
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════════
-     EXPERIENCE
-════════════════════════════════════════════ -->
   <section id="experience">
     <div class="con">
-      <div class="rv">
-        <span class="lbl">// journey</span>
-        <h2 class="ttl">Experience &amp; Activities</h2>
-        <p class="sub">Events, deployments, and hands-on experiences that have shaped my skills.</p>
-      </div>
-      <div class="tl rv">
-
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-date">2026 · Ongoing</div>
-          <div class="tl-card">
-            <div class="tl-title">AI-First Product Development</div>
-            <div class="tl-org">Self-directed · Vibe Coding Methodology</div>
-            <div class="tl-desc">Rapidly prototyping and shipping full-stack AI applications using AI-assisted
-              workflows. Building and deploying MVPs end-to-end — concept → architecture → build → Vercel/Render
-              deployment. Projects include Nyaya Mitra and Contact Forge.</div>
-          </div>
+      <span class="lbl">Background</span>
+      <h2 class="ttl">My journey.</h2>
+      <div class="story">
+        <div>
+          <small id="focus">2026 · Independent development</small>
+          <h3>Backend and AI systems</h3>
+          <p>I’m building Python APIs, testing database workflows, and documenting my progress through PlaceTrack and Python Learning Journey.</p>
+          <small>2025 · Lucknow</small>
+          <h3>ENTREPRENIA and Coderush 2.0</h3>
+          <p>I pitched Nyaya Mitra, a legal-access concept, and participated in the Coderush 2.0 programming hackathon.</p>
         </div>
-
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-date">2025 · BBD University</div>
-          <div class="tl-card">
-            <div class="tl-title">ML Pipeline Development</div>
-            <div class="tl-org">Academic Projects · Python / Scikit-Learn</div>
-            <div class="tl-desc">Built multiple end-to-end ML projects: EDA, feature engineering, model training,
-              cross-validation, and deployment using Streamlit. Delivered house price prediction, car price prediction,
-              churn analysis, and unemployment data analysis.</div>
-          </div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-date">2025 · Lucknow</div>
-          <div class="tl-card">
-            <div class="tl-title">Startup Pitch — ENTREPRENIA</div>
-            <div class="tl-org">Legal-Tech Concept · Public Speaking</div>
-            <div class="tl-desc">Pitched a legal-tech startup concept (Nyaya Mitra) at ENTREPRENIA. Developed and
-              presented the product vision, market opportunity, and MVP strategy including the Raksha Mode panic button
-              system to a panel of judges.</div>
-          </div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-date">2025 · Lucknow</div>
-          <div class="tl-card">
-            <div class="tl-title">Coderush 2.0 Hackathon</div>
-            <div class="tl-org">Dr. Akhilesh Das Gupta Auditorium</div>
-            <div class="tl-desc">Participated in Coderush 2.0 — a competitive coding and problem-solving hackathon.
-              Practiced algorithmic thinking, rapid implementation, and cross-functional teamwork under time
-              constraints.</div>
-          </div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-date">2024 · DevOps</div>
-          <div class="tl-card">
-            <div class="tl-title">Docker Containerization &amp; Render Deployment</div>
-            <div class="tl-org">MVP Application · Backend Deployment</div>
-            <div class="tl-desc">Containerized a Python backend MVP using Docker and deployed it to Render. Gained
-              hands-on experience with containerization, environment configuration, CI/CD basics, and cloud deployment
-              workflows.</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════════
-     CURRENT FOCUS
-════════════════════════════════════════════ -->
-  <section id="focus">
-    <div class="con">
-      <div class="rv">
-        <span class="lbl">// now</span>
-        <h2 class="ttl">Current Focus</h2>
-        <p class="sub">What I'm actively architecting, engineering, and optimizing right now.</p>
-      </div>
-      <div class="focus-cards rv">
-        <div class="fc">
-          <div class="fc-icon">⚡</div>
-          <div class="fc-title">High-Throughput Async Backends</div>
-          <div class="fc-desc">Mastering async architectures with FastAPI, in-memory stream processing (PyMuPDF), connection pooling, and sub-second API latency design.</div>
-        </div>
-        <div class="fc">
-          <div class="fc-icon">🗄️</div>
-          <div class="fc-title">Database Systems &amp; ORM</div>
-          <div class="fc-desc">Deep diving into SQLAlchemy 2.0 ORM, PostgreSQL transactions (ACID), B-Tree indexing strategies, and database query optimization.</div>
-        </div>
-        <div class="fc">
-          <div class="fc-icon">🤖</div>
-          <div class="fc-title">LLM Integration &amp; Semantic AI</div>
-          <div class="fc-desc">Engineering production applications with Google Gemini 2.5 Flash, zero-retention BYOK security models, and deterministic AST rule fallbacks.</div>
-        </div>
-        <div class="fc">
-          <div class="fc-icon">🧩</div>
-          <div class="fc-title">Algorithmic Problem Solving</div>
-          <div class="fc-desc">Strengthening data structures, dynamic programming, and algorithmic patterns through active LeetCode and HackerRank practice.</div>
+        <div>
+          <small>2025 · Academic projects</small>
+          <h3>Applied machine learning</h3>
+          <p>I explored customer churn and unemployment trends and built regression models for house and car prices.</p>
+          <small>2024 · Deployment</small>
+          <h3>Taking a backend online</h3>
+          <p>I packaged a Python backend with Docker and deployed it to Render.</p>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- ════════════════════════════════════════════
-     CERTIFICATIONS & CREDENTIALS
-════════════════════════════════════════════ -->
-  <section id="certifications" tabindex="-1">
-    <div class="con">
-      <div class="rv">
-        <span class="lbl">// credentials</span>
-        <h2 class="ttl">Certifications &amp; Accreditations</h2>
-        <p class="sub">Directly verified credentials across enterprise cloud systems, Python backend core, SQL database internals, and algorithms.</p>
-      </div>
-
-      <div class="cert-grid rv">
-        <!-- Cert 1: IBM SkillsBuild & AICTE -->
-        <div class="cert-card">
-          <div class="cert-top">
-            <div class="cert-icon">🏢</div>
-            <span class="cert-badge">VERIFIED BADGE</span>
-          </div>
-          <h3 class="cert-title">Enterprise AI &amp; Cloud Fundamentals</h3>
-          <div class="cert-issuer">IBM SkillsBuild &middot; AICTE Academic Internship</div>
-          <p class="cert-desc">Enterprise cloud workflows, AI fundamentals, containerized application environments, and data engineering standards completed under AICTE and IBM curriculum standards.</p>
-          <div class="cert-footer">
-            <a href="https://www.linkedin.com/in/shivansh-mishra-132b97358/" target="_blank" rel="noopener noreferrer" class="cert-link">
-              <span>View LinkedIn Verified Post</span> <i class="fas fa-external-link-alt"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Cert 2: HackerRank Python & Problem Solving -->
-        <div class="cert-card">
-          <div class="cert-top">
-            <div class="cert-icon">🐍</div>
-            <span class="cert-badge">SKILL BADGE</span>
-          </div>
-          <h3 class="cert-title">Problem Solving &amp; Python Backend Core</h3>
-          <div class="cert-issuer">HackerRank &middot; Direct Profile Verification</div>
-          <p class="cert-desc">Demonstrated algorithmic problem solving in Python, modular structure design, memory optimization, string parsing, and computational efficiency.</p>
-          <div class="cert-footer">
-            <a href="https://www.hackerrank.com/profile/shivanshmishra83" target="_blank" rel="noopener noreferrer" class="cert-link">
-              <span>View HackerRank Profile</span> <i class="fas fa-external-link-alt"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Cert 3: Relational Databases & SQL Internals -->
-        <div class="cert-card">
-          <div class="cert-top">
-            <div class="cert-icon">🗄️</div>
-            <span class="cert-badge">PROFESSIONAL</span>
-          </div>
-          <h3 class="cert-title">Relational Database Systems &amp; SQL Mastery</h3>
-          <div class="cert-issuer">Database Architecture &middot; HackerRank Verified</div>
-          <p class="cert-desc">Deep focus on relational schema design (3NF), ACID transactions, multi-table joins, subqueries, B-Tree index optimization, and query execution planning.</p>
-          <div class="cert-footer">
-            <a href="https://www.hackerrank.com/profile/shivanshmishra83" target="_blank" rel="noopener noreferrer" class="cert-link">
-              <span>View Verified SQL Track</span> <i class="fas fa-external-link-alt"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Cert 4: LeetCode Algorithms & Data Structures -->
-        <div class="cert-card">
-          <div class="cert-top">
-            <div class="cert-icon">⚡</div>
-            <span class="cert-badge">ALGORITHMS</span>
-          </div>
-          <h3 class="cert-title">Data Structures &amp; Algorithmic Engineering</h3>
-          <div class="cert-issuer">LeetCode &middot; Live Candidate Profile</div>
-          <p class="cert-desc">Rigorous practice across binary trees, graph traversals, arrays, two-pointer techniques, and dynamic programming patterns with focus on runtime and memory bounds.</p>
-          <div class="cert-footer">
-            <a href="https://leetcode.com/u/Shivansh-123/" target="_blank" rel="noopener noreferrer" class="cert-link">
-              <span>View LeetCode Profile</span> <i class="fas fa-external-link-alt"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Certifications Hub Banner Callout -->
-      <div class="cert-hub-cta rv">
-        <div class="chc-text">
-          <h4>Explore Verified Credentials &amp; Coding Tracks</h4>
-          <p>Direct credentials, certificate attachments, problem-solving scorecards, and completion records are publicly viewable across LinkedIn, HackerRank, and LeetCode.</p>
-        </div>
-        <div style="display:flex; gap:.8rem; flex-wrap:wrap;">
-          <a href="https://www.linkedin.com/in/shivansh-mishra-132b97358/" target="_blank" rel="noopener noreferrer" class="btn-p" style="white-space:nowrap; padding:.75rem 1.4rem;">
-            <i class="fab fa-linkedin"></i> LinkedIn Profile
-          </a>
-          <a href="https://www.hackerrank.com/profile/shivanshmishra83" target="_blank" rel="noopener noreferrer" class="btn-p" style="white-space:nowrap; padding:.75rem 1.4rem; background:rgba(46,200,102,.15); border:1px solid rgba(46,200,102,.4); color:#2ec866;">
-            <i class="fab fa-hackerrank"></i> HackerRank
-          </a>
-          <a href="https://leetcode.com/u/Shivansh-123/" target="_blank" rel="noopener noreferrer" class="btn-p" style="white-space:nowrap; padding:.75rem 1.4rem; background:rgba(255,161,22,.15); border:1px solid rgba(255,161,22,.4); color:#ffa116;">
-            <i class="fas fa-code"></i> LeetCode
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════════
-     RESUME / CV DOWNLOAD
-════════════════════════════════════════════ -->
   <section id="resume">
     <div class="con">
-      <div class="rv">
-        <span class="lbl">// download</span>
-        <h2 class="ttl">Resume &amp; CV</h2>
-        <p class="sub">Role-specific resumes tailored for each career path. For a general application, use the <strong
-            style="color:var(--violet-l)">Download Resume</strong> button above. Open any card → <strong
-            style="color:var(--violet-l)">Ctrl+P → Save as PDF</strong>.</p>
+      <span class="lbl">Career profile</span>
+      <h2 class="ttl">Résumé &amp; credentials.</h2>
+      <div class="library">
+        <article>
+          <h3>Résumé library</h3>
+          <p>Open a résumé to read it, print it or save a PDF.</p>
+          <a href="./resume-master.html">Master résumé ↗</a>
+          <a href="./resume-ai-engineer.html">Backend &amp; AI engineer ↗</a>
+          <a href="./resume-ml-engineer.html">Machine learning engineer ↗</a>
+          <a href="./resume-data-scientist.html">Data scientist ↗</a>
+          <a href="./resume-data-analyst.html">Data analyst ↗</a>
+        </article>
+        <article id="certifications">
+          <h3>Credentials &amp; practice</h3>
+          <p>IBM SkillsBuild and AICTE coursework, Python and SQL practice, and algorithm challenges.</p>
+          <a href="https://www.linkedin.com/in/shivansh-mishra-132b97358/">LinkedIn profile ↗</a>
+          <a href="https://www.hackerrank.com/profile/shivanshmishra83">HackerRank ↗</a>
+          <a href="https://leetcode.com/u/Shivansh-123/">LeetCode ↗</a>
+          <a href="https://www.kaggle.com/shivansh7275">Kaggle ↗</a>
+        </article>
       </div>
-
-      <!-- ROLE-SPECIFIC CARDS — 2×2 grid -->
-      <div class="resume-role-grid rv">
-
-        <!-- Backend AI Engineer -->
-        <div class="resume-role-card" onclick="window.open('resume-ai-engineer.html','_blank')" id="cv-ai"
-          style="cursor:pointer; border-color:rgba(6,182,212,.4);">
-          <div class="rrc-top" style="background:linear-gradient(135deg,rgba(6,182,212,.18),rgba(124,58,237,.15));">
-            <div class="rrc-icon">⚡</div>
-            <div class="rrc-badge"
-              style="background:rgba(6,182,212,.2);color:var(--cyan);border-color:rgba(6,182,212,.35);">BACKEND AI ENGINEER</div>
-          </div>
-          <div class="rrc-body">
-            <h3 class="rrc-title">Backend AI &amp; Systems Engineer</h3>
-            <p class="rrc-desc">High-performance async FastAPI backends, in-memory stream processing (PyMuPDF), Google Gemini AI integrations, and 38 Pytest unit tests.</p>
-            <div class="rrc-skills">
-              <span class="rrc-sk" style="background:rgba(6,182,212,.1);color:var(--cyan);">FastAPI</span>
-              <span class="rrc-sk" style="background:rgba(124,58,237,.1);color:var(--violet-l);">Gemini 2.5</span>
-              <span class="rrc-sk" style="background:rgba(16,185,129,.1);color:var(--green);">PyMuPDF</span>
-              <span class="rrc-sk" style="background:rgba(6,182,212,.1);color:var(--cyan);">Pytest</span>
-            </div>
-            <a href="resume-ai-engineer.html" target="_blank" rel="noopener noreferrer" class="rrc-btn" id="dl-ai"
-              onclick="event.stopPropagation()" style="background:linear-gradient(135deg,var(--cyan),var(--violet));"><i
-                class="fas fa-external-link-alt"></i> View &amp; Download PDF</a>
-          </div>
-        </div>
-
-        <!-- Python Backend Engineer -->
-        <div class="resume-role-card" onclick="window.open('resume-ai-engineer.html','_blank')" id="cv-backend"
-          style="cursor:pointer;">
-          <div class="rrc-top" style="background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(6,182,212,.1));">
-            <div class="rrc-icon">🐍</div>
-            <div class="rrc-badge"
-              style="background:rgba(16,185,129,.2);color:var(--green);border-color:rgba(16,185,129,.35);">PYTHON BACKEND</div>
-          </div>
-          <div class="rrc-body">
-            <h3 class="rrc-title">Python Backend Developer</h3>
-            <p class="rrc-desc">Robust RESTful APIs, SQLAlchemy 2.0 ORM, PostgreSQL transactions, Pydantic v2 schemas, and Docker containerization.</p>
-            <div class="rrc-skills">
-              <span class="rrc-sk" style="background:rgba(16,185,129,.1);color:var(--green);">Python 3.12</span>
-              <span class="rrc-sk" style="background:rgba(16,185,129,.1);color:var(--green);">SQLAlchemy 2.0</span>
-              <span class="rrc-sk" style="background:rgba(16,185,129,.1);color:var(--green);">PostgreSQL</span>
-              <span class="rrc-sk" style="background:rgba(16,185,129,.1);color:var(--green);">Docker</span>
-            </div>
-            <a href="resume-ai-engineer.html" target="_blank" rel="noopener noreferrer" class="rrc-btn" id="dl-backend"
-              onclick="event.stopPropagation()" style="background:linear-gradient(135deg,#059669,var(--cyan));"><i
-                class="fas fa-external-link-alt"></i> View &amp; Download PDF</a>
-          </div>
-        </div>
-
-        <!-- AI Systems & Product Architect -->
-        <div class="resume-role-card" onclick="window.open('resume-master.html','_blank')" id="cv-systems"
-          style="cursor:pointer;">
-          <div class="rrc-top" style="background:linear-gradient(135deg,rgba(99,102,241,.18),rgba(139,92,246,.1));">
-            <div class="rrc-icon">🧠</div>
-            <div class="rrc-badge"
-              style="background:rgba(99,102,241,.2);color:#a5b4fc;border-color:rgba(99,102,241,.35);">AI SYSTEMS</div>
-          </div>
-          <div class="rrc-body">
-            <h3 class="rrc-title">AI Systems &amp; Product Architect</h3>
-            <p class="rrc-desc">Full-stack AI system design, BYOK zero-persistence security, fallback AST heuristics, and production Vercel cloud deployment.</p>
-            <div class="rrc-skills">
-              <span class="rrc-sk" style="background:rgba(99,102,241,.1);color:#a5b4fc);">System Design</span>
-              <span class="rrc-sk" style="background:rgba(99,102,241,.1);color:#a5b4fc);">BYOK Security</span>
-              <span class="rrc-sk" style="background:rgba(99,102,241,.1);color:#a5b4fc);">AST Heuristics</span>
-              <span class="rrc-sk" style="background:rgba(99,102,241,.1);color:#a5b4fc);">Vercel</span>
-            </div>
-            <a href="resume-master.html" target="_blank" rel="noopener noreferrer" class="rrc-btn" id="dl-master"
-              onclick="event.stopPropagation()" style="background:linear-gradient(135deg,#4f46e5,var(--violet));"><i
-                class="fas fa-external-link-alt"></i> View &amp; Download PDF</a>
-          </div>
-        </div>
-
-        <!-- Relational Systems & Data Engineer -->
-        <div class="resume-role-card" onclick="window.open('resume-data-analyst.html','_blank')" id="cv-da"
-          style="cursor:pointer;">
-          <div class="rrc-top" style="background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(234,179,8,.1));">
-            <div class="rrc-icon">🗄️</div>
-            <div class="rrc-badge"
-              style="background:rgba(245,158,11,.2);color:var(--amber);border-color:rgba(245,158,11,.35);">DATA SYSTEMS
-            </div>
-          </div>
-          <div class="rrc-body">
-            <h3 class="rrc-title">Relational Systems &amp; Data Engineer</h3>
-            <p class="rrc-desc">Relational schema design (3NF), B-Tree indexing, ACID transaction management, EDA storytelling, and ETL pipelines.</p>
-            <div class="rrc-skills">
-              <span class="rrc-sk" style="background:rgba(245,158,11,.1);color:var(--amber);">SQL</span>
-              <span class="rrc-sk" style="background:rgba(245,158,11,.1);color:var(--amber);">KPI Analysis</span>
-              <span class="rrc-sk" style="background:rgba(245,158,11,.1);color:var(--amber);">Trends</span>
-              <span class="rrc-sk" style="background:rgba(245,158,11,.1);color:var(--amber);">Reporting</span>
-            </div>
-            <a href="resume-data-analyst.html" target="_blank" rel="noopener noreferrer" class="rrc-btn" id="dl-da"
-              onclick="event.stopPropagation()" style="background:linear-gradient(135deg,#d97706,#b45309);"><i
-                class="fas fa-external-link-alt"></i> View &amp; Download PDF</a>
-          </div>
-        </div>
-
-      </div><!-- /2x2 grid -->
-
-      <!-- How-to tip -->
-      <div class="rv" style="margin-top:1.5rem;">
-        <div
-          style="background:rgba(6,182,212,.06);border:1px solid rgba(6,182,212,.18);border-radius:var(--r);padding:1rem 1.4rem;display:flex;align-items:center;gap:1rem;">
-          <i class="fas fa-lightbulb" style="color:var(--cyan);font-size:1.1rem;flex-shrink:0;"></i>
-          <div style="font-size:.82rem;color:var(--txt2);line-height:1.6;">Click any card → resume opens in a new tab.
-            Press <kbd
-              style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:4px;padding:.1rem .4rem;font-family:var(--mono);font-size:.76rem;">Ctrl+P</kbd>
-            → select <strong>Save as PDF</strong>. Each resume is print-optimized for A4, single page.</div>
-        </div>
-      </div>
-
     </div>
   </section>
-
-  <!-- ════════════════════════════════════════════
-     EDUCATION
-════════════════════════════════════════════ -->
-  <section id="education">
+<section id="education">
     <div class="con">
       <div class="rv">
         <span class="lbl">// background</span>
@@ -1030,11 +482,7 @@
       </div>
     </div>
   </section>
-
-  <!-- ════════════════════════════════════════════
-     INTERESTS
-════════════════════════════════════════════ -->
-  <section id="interests">
+<section id="interests">
     <div class="con">
       <div class="rv">
         <span class="lbl">// beyond code</span>
@@ -1069,11 +517,7 @@
       </div>
     </div>
   </section>
-
-  <!-- ════════════════════════════════════════════
-     CONTACT
-════════════════════════════════════════════ -->
-  <section id="contact">
+<section id="contact">
     <div class="con">
       <div class="rv">
         <span class="lbl">// let's connect</span>
@@ -1147,7 +591,7 @@
           </div>
         </div>
         <div class="rvr">
-          <form class="cf" id="cform" novalidate>
+          <form class="cf" id="cform" method="post" action="https://formsubmit.co/shivanshmishraji90@gmail.com">
             <input type="hidden" name="_subject" value="📬 Portfolio Contact">
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="_captcha" value="false">
@@ -1166,96 +610,16 @@
                 placeholder="Hi Shivansh, I'd love to connect about..." required></textarea></div>
             <button type="submit" id="cform-btn" class="btn-send"><i class="fas fa-paper-plane"></i> Send
               Message</button>
+            <p id="delivery" role="status"></p>
           </form>
 
-          <!-- Contact Form JS: Email via FormSubmit -->
-          <script>
-            (function () {
-              const form = document.getElementById('cform');
-              const btn  = document.getElementById('cform-btn');
-              if (!form || !btn) return;
-
-              form.addEventListener('submit', function (e) {
-                e.preventDefault();
-
-                const name    = form.querySelector('#fn').value.trim();
-                const email   = form.querySelector('#fe').value.trim();
-                const message = form.querySelector('#fm').value.trim();
-
-                const prev = form.querySelector('.form-status');
-                if (prev) prev.remove();
-
-                if (!name || !email || !message) {
-                  return showStatus('error', '⚠️ Please fill in Name, Email and Message.');
-                }
-
-                // Honeypot spam trap
-                const honey = form.querySelector('input[name="_honey"]').value;
-                if (honey) {
-                  form.reset();
-                  return showStatus('ok', '✅ Message sent!');
-                }
-                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                  return showStatus('error', '⚠️ Please enter a valid email address.');
-                }
-
-                const orig = btn.innerHTML;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-                btn.disabled = true;
-
-                fetch('https://formsubmit.co/ajax/shivanshmishraji90@gmail.com', {
-                  method: 'POST',
-                  body: new FormData(form),
-                  headers: { 'Accept': 'application/json' }
-                })
-                .then(r => r.json())
-                .then(data => {
-                  if (data.success === 'true' || data.success === true) {
-                    btn.innerHTML = '<i class="fas fa-check-circle"></i> Sent!';
-                    btn.style.background = 'linear-gradient(135deg,#10b981,#059669)';
-                    form.reset();
-                    showStatus('ok', "✅ Message sent! I'll get back to you soon.");
-                    setTimeout(() => {
-                      btn.innerHTML = orig;
-                      btn.style.background = '';
-                      btn.disabled = false;
-                    }, 5000);
-                  } else {
-                    throw new Error('failed');
-                  }
-                })
-                .catch(() => {
-                  btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Failed';
-                  btn.style.background = 'linear-gradient(135deg,#ef4444,#b91c1c)';
-                  showStatus('error', '❌ Send failed. Email me: shivanshmishraji90@gmail.com');
-                  setTimeout(() => {
-                    btn.innerHTML = orig;
-                    btn.style.background = '';
-                    btn.disabled = false;
-                  }, 5000);
-                });
-
-                function showStatus(type, msg) {
-                  const el = document.createElement('p');
-                  el.className = 'form-status';
-                  el.style.cssText = 'font-size:.82rem;margin-top:.5rem;' +
-                    (type === 'error' ? 'color:#f87171' : 'color:#34d399');
-                  el.textContent = msg;
-                  btn.insertAdjacentElement('afterend', el);
-                  if (type === 'ok') setTimeout(() => el.remove(), 6000);
-                }
-              });
-            })();
-          </script>
+          
         </div>
       </div>
     </div>
   </section>
-
-  <!-- ════════════════════════════════════════════
-     FOOTER
-════════════════════════════════════════════ -->
-  <footer>
+  </main>
+<footer>
     <span class="ft-logo">Shivansh Mishra</span>
     <div class="ft-socials">
       <a href="https://www.linkedin.com/in/shivansh-mishra-132b97358" target="_blank" rel="noopener noreferrer"
@@ -1274,8 +638,9 @@
   <!-- ════════════════════════════════════════════
      JAVASCRIPT
 ════════════════════════════════════════════ -->
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="./src/main.js"></script>
 
+  <script type="module" src="./src/sculpture.js"></script>
 </body>
 
 </html>
