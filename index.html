@@ -80,7 +80,7 @@
       <li><a href="#projects">Work</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="#experience">Journey</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#resume">Résumé</a></li>
       <li><a href="#contact" class="nav-cta">Get in touch <span class="out-arrow" aria-hidden="true">→</span></a></li>
     </ul>
@@ -92,7 +92,7 @@
     <a href="#projects" onclick="closeNav()">Work</a>
     <a href="#skills" onclick="closeNav()">Skills</a>
     <a href="#about" onclick="closeNav()">About</a>
-    <a href="#experience" onclick="closeNav()">Journey</a>
+    <a href="#experience" onclick="closeNav()">Experience</a>
     <a href="#resume" onclick="closeNav()">Résumé</a>
     <a href="#contact" onclick="closeNav()">Get in touch <span class="out-arrow" aria-hidden="true">→</span></a>
   </nav>
@@ -224,7 +224,7 @@
           <li><strong>BankChurners-DataAnalyzer<span>Python analysis of bank customer churn</span></strong>
           <a href="https://bank-churners-data-analyzer.vercel.app/" aria-label="Open BankChurners-DataAnalyzer">Live app <span class="out-arrow" aria-hidden="true">→</span></a>
           <a href="https://github.com/Shivansh-mishraji/BankChurners-DataAnalyzer" aria-label="Source for BankChurners-DataAnalyzer">Source <span class="out-arrow" aria-hidden="true">→</span></a></li>
-          <li><strong>customer-churn-prediction<span>Customer churn prediction with machine learning</span></strong>
+          <li><strong>customer-churn-prediction<span>AICTE IBM SkillsBuild internship · Telecom churn prediction with Python, scikit-learn and XGBoost</span></strong>
           
           <a href="https://github.com/Shivansh-mishraji/customer-churn-prediction" aria-label="Source for customer-churn-prediction">Source <span class="out-arrow" aria-hidden="true">→</span></a></li>
           <li><strong>FastApi-Practice<span>Python API development exercises</span></strong>
@@ -383,8 +383,21 @@
   </section>
   <section id="experience">
     <div class="con">
-      <span class="lbl">Background</span>
-      <h2 class="ttl">Projects &amp; education</h2>
+      <span class="lbl">Experience &amp; education</span>
+      <h2 class="ttl">Internship experience</h2>
+      <article class="practice internship" id="internship">
+        <div>
+          <span class="overline">2026 · AICTE &amp; IBM SkillsBuild</span>
+          <h3>Data Analytics with AI Internship</h3>
+          <p>Which telecom customers are likely to leave? I explored 7,043 customer records and compared logistic regression, random forest and XGBoost. I used a confusion matrix to examine prediction errors and ranked the features that influenced the model.</p>
+          <a href="https://github.com/Shivansh-mishraji/customer-churn-prediction/blob/main/ShivanshMishra_CustomerChurnPrediction.ipynb">Read the analysis <span class="out-arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div>
+          <h3>Customer churn prediction</h3>
+          <p>XGBoost performed best in my comparison, with about 84% accuracy and a ROC AUC of 0.89 on the test set.</p>
+          <ul class="stack"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>XGBoost</li></ul>
+        </div>
+      </article>
       <div class="story">
         <div>
           <small id="focus">2026 · Independent development</small>
@@ -403,7 +416,8 @@
           <p>I packaged a Python backend with Docker and deployed it to Render.</p>
         </div>
       </div>
-      <div class="story" id="education">
+      <h3 id="education">Education</h3>
+      <div class="story">
         <div>
           <small>2024 – Present · Lucknow</small>
           <h3>Babu Banarasi Das University</h3>
@@ -415,6 +429,30 @@
           <p>Higher secondary education with a focus on Mathematics, Physics and Computer Science.</p>
         </div>
       </div>
+    </div>
+  </section>
+  <section id="writing">
+    <div class="con">
+      <span class="lbl">Selected writing</span>
+      <h2 class="ttl">Engineering notes</h2>
+      <div class="tracks">
+        <article>
+          <h4>Debugging a FastAPI endpoint</h4>
+          <p>A Pydantic object and a dictionary can hold the same fields. I explain why indexing one like the other broke my endpoint and how I fixed it.</p>
+          <a href="https://github.com/Shivansh-mishraji/fastapi-aiml-deep-dive#-mistakes-i-made--what-i-learned">Read the debugging notes →</a>
+        </article>
+        <article>
+          <h4>Designing PlaceTrack in stages</h4>
+          <p>How I’m moving from an in-memory Python CLI toward persistent storage and a web API, with acceptance checks for each milestone.</p>
+          <a href="https://github.com/Shivansh-mishraji/PlaceTrack#version-tracker">Explore the development log →</a>
+        </article>
+        <article>
+          <h4>Scoring a résumé without an AI key</h4>
+          <p>How the analyzer combines document parsing and optional language models with a rule-based fallback.</p>
+          <a href="https://github.com/Shivansh-mishraji/AI-Powered-Resume-Analyzer#-system-architecture">See the architecture →</a>
+        </article>
+      </div>
+      <div class="references"><a href="https://www.linkedin.com/in/shivansh-mishra-132b97358/recent-activity/all/">More updates on LinkedIn →</a></div>
     </div>
   </section>
   <section id="resume">
@@ -435,9 +473,11 @@
           <h3>Achievements &amp; credentials</h3>
           <dl class="achievements">
             <dt>IBM SkillsBuild</dt>
-            <dd>Artificial Intelligence Fundamentals and Cloud Computing Essentials</dd>
+            <dd>Artificial Intelligence Fundamentals · Cloud Computing Essentials</dd>
             <dt>HackerRank</dt>
-            <dd>Python and Problem Solving certifications, plus SQL practice with joins and aggregations</dd>
+            <dd>Python · Problem Solving</dd>
+            <dt>SQL practice</dt>
+            <dd>Relational queries, joins and aggregations on HackerRank</dd>
             <dt>ENTREPRENIA 2025</dt>
             <dd>Presented Nyaya Mitra, a legal-access concept, at the startup showcase.</dd>
             <dt>Coderush 2.0 · 2025</dt>
