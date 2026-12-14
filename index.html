@@ -108,7 +108,7 @@
         <span class="open-to">Available for internships</span>
         <h1>Shivansh<br><span>Mishra.</span></h1>
         <div class="position">Backend &amp; AI Engineer</div>
-        <p>I build Python APIs with FastAPI and SQLAlchemy. My AI projects turn documents into useful feedback, even when a model is unavailable.</p>
+        <p>I build Python APIs with FastAPI and SQLAlchemy. My résumé analyzer helps candidates find gaps in their applications, even when an AI service is unavailable.</p>
         <div class="actions">
           <a href="#projects">Explore my work ↓</a>
           <a href="./resume-master.html">View résumé ↗</a>
@@ -139,30 +139,57 @@
     <div class="con">
       <span class="lbl">Engineering projects</span>
       <h2 class="ttl">Selected work</h2>
+      <article class="spotlight">
+        <div class="brief">
+          <span class="overline">AI integration · Team lead</span>
+          <h3>AI Resume Analyzer</h3>
+          <p>Upload a résumé and a job description to see which skills match, where the gaps are, and what to improve before applying.</p>
+          <ul class="stack"><li>FastAPI</li><li>PyMuPDF</li><li>React</li><li>Pytest</li></ul>
+          <div class="actions">
+            <a href="https://ai-powered-resume-analyzer-pi.vercel.app/">Try the analyzer ↗</a>
+            <a href="https://github.com/Shivansh-mishraji/AI-Powered-Resume-Analyzer">Source code ↗</a>
+          </div>
+        </div>
+        <div class="pipeline">
+          <h4>How a request moves through the API</h4>
+          <details open name="flow">
+            <summary>Parse the document</summary>
+            <p>The API extracts text from a PDF in memory with PyMuPDF. The original document stays off disk.</p>
+          </details>
+          <details name="flow">
+            <summary>Choose a scoring path</summary>
+            <p>With a user-provided key, the app can call Gemini, OpenAI or Claude. Without a key, a rule-based matcher compares skills locally.</p>
+          </details>
+          <details name="flow">
+            <summary>Return a report</summary>
+            <p>The interface presents a match score, missing skills and interview prompts. Candidates can export a PDF for later review.</p>
+          </details>
+        </div>
+      </article>
       <div class="builds">
         <article>
-          <div class="art doc" aria-hidden="true"><i class="fas fa-file-alt"></i></div>
-          <small>AI engineering</small>
-          <h3>AI Resume Analyzer</h3>
-          <p>Compare a résumé with a job description, find missing skills and export an ATS report.</p>
-          <div class="references"><a href="https://ai-powered-resume-analyzer-pi.vercel.app/" aria-label="Open AI-Powered-Resume-Analyzer">Live app ↗</a>
-          <a href="https://github.com/Shivansh-mishraji/AI-Powered-Resume-Analyzer" aria-label="Source for AI-Powered-Resume-Analyzer">Source ↗</a></div>
+          <div class="art cli" aria-hidden="true">
+            <div class="shell-demo">
+              <span>PlaceTrack · input validation</span>
+              <code>Role &nbsp; &nbsp; Backend intern</code>
+              <code>Status &nbsp; Applied</code>
+              <code class="valid">✓ &nbsp;Valid application</code>
+            </div>
+          </div>
+          <small>Developer tools · In progress</small>
+          <h3>PlaceTrack</h3>
+          <p>A Python command-line tracker for internship applications. It validates dates, statuses and required fields before accepting an entry.</p>
+          <div class="references"><a href="https://github.com/Shivansh-mishraji/PlaceTrack">Code and roadmap ↗</a></div>
         </article>
         <article>
           <div class="art space" aria-hidden="true"></div>
-          <small>Learning platform</small>
+          <small>Interactive learning · JavaScript / WebGL</small>
           <h3>DevOrbit</h3>
-          <p>Explore a galaxy of engineering skills, branching lessons and interview practice.</p>
-          <div class="references"><a href="https://devorbit-theta.vercel.app/" aria-label="Open devorbit">Live app ↗</a>
-          <a href="https://github.com/Shivansh-mishraji/devorbit" aria-label="Source for devorbit">Source ↗</a></div>
-        </article>
-        <article>
-          <div class="art cli" aria-hidden="true"><i class="fas fa-terminal"></i></div>
-          <small>Python development</small>
-          <h3>PlaceTrack</h3>
-          <p>Track internship applications in a Python CLI that validates dates, statuses and required fields.</p>
+          <p>A 3D map of backend engineering skills. Students can follow branching lessons, practice interview questions and save their progress locally.</p>
           <div class="references">
-          <a href="https://github.com/Shivansh-mishraji/PlaceTrack" aria-label="Source for PlaceTrack">Source ↗</a></div>
+            <a href="https://devorbit-theta.vercel.app/">Explore DevOrbit ↗</a>
+            <a href="https://github.com/Shivansh-mishraji/devorbit">Source code ↗</a>
+          </div>
         </article>
       </div>
       <details class="index" id="archive">
@@ -260,7 +287,7 @@
       <img src="./Passport_size_photo.jpeg" width="1024" height="1280" alt="Shivansh Mishra">
       <div>
         <span class="lbl">About me</span>
-        <h2 class="ttl">Behind the code.</h2>
+        <h2 class="ttl">Behind the code</h2>
         <p>I’m Shivansh, a third-year Computer Science and Engineering student at Babu Banarasi Das University in Lucknow. I specialize in Cloud Computing and Machine Learning and have a CGPA of 8.0+.</p>
         <p>I like tracing a request from a FastAPI endpoint to the database and back. In PlaceTrack, I’m starting with a command-line tracker and working toward persistent storage and a web API.</p>
         <p>My current focus is testing Python APIs, working with SQLAlchemy and Alembic, and building reliable fallbacks for AI applications.</p>
@@ -268,145 +295,63 @@
       </div>
     </div>
   </section>
-<section id="skills">
+  <section id="skills">
     <div class="con">
-      <div class="rv">
-        <span class="lbl">// expertise</span>
-        <h2 class="ttl">Skills &amp; Technologies</h2>
-        <p class="sub">A curated view of my technical toolkit — core languages to production tooling.</p>
+      <span class="lbl">Technical toolkit</span>
+      <h2 class="ttl">Skills in practice</h2>
+      <div class="tabs" role="group" aria-label="Skill areas">
+        <button class="tab on" id="tab-core" aria-controls="panel-core" onclick="switchTab('core',this)">Backend</button>
+        <button class="tab" id="tab-ds" aria-controls="panel-ds" onclick="switchTab('ds',this)">AI &amp; data</button>
+        <button class="tab" id="tab-tools" aria-controls="panel-tools" onclick="switchTab('tools',this)">Testing &amp; delivery</button>
+        <button class="tab" id="tab-web" aria-controls="panel-web" onclick="switchTab('web',this)">Interfaces</button>
+        <button class="tab" id="tab-soft" aria-controls="panel-soft" onclick="switchTab('soft',this)">Collaboration</button>
       </div>
-      <div class="rv">
-        <div class="tabs">
-          <button class="tab on" onclick="switchTab('core',this)" id="tab-core">Core Languages</button>
-          <button class="tab" onclick="switchTab('ds',this)" id="tab-ds">Data Science &amp; ML</button>
-          <button class="tab" onclick="switchTab('web',this)" id="tab-web">Web, Mobile &amp; Backend</button>
-          <button class="tab" onclick="switchTab('tools',this)" id="tab-tools">Tools &amp; DevOps</button>
-          <button class="tab" onclick="switchTab('soft',this)" id="tab-soft">Soft Skills</button>
-        </div>
-
-        <!-- Core Languages -->
-        <div class="panel on" id="panel-core">
-          <div class="bars">
-            <div class="bar-row">
-              <div class="bar-hd"><span class="bar-name"><i class="fab fa-python"></i>Python</span><span
-                  class="bar-pct">85%</span></div>
-              <div class="bar-track">
-                <div class="bar-fill" data-pct="85"></div>
-              </div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-hd"><span class="bar-name"><i class="fas fa-database"></i>SQL</span><span
-                  class="bar-pct">75%</span></div>
-              <div class="bar-track">
-                <div class="bar-fill" data-pct="75"></div>
-              </div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-hd"><span class="bar-name"><i class="fas fa-terminal"></i>C Programming</span><span
-                  class="bar-pct">65%</span></div>
-              <div class="bar-track">
-                <div class="bar-fill" data-pct="65"></div>
-              </div>
-            </div>
+      <article class="panel on" id="panel-core" aria-labelledby="tab-core">
+        <div class="practice">
+          <div><h3>Python APIs and persistence</h3><p>I use Pydantic to validate requests, SQLAlchemy to map related records and Alembic to keep schema changes reproducible.</p>
+            <a href="https://github.com/Shivansh-mishraji/Python-Learning-Journey">Explore the API exercises ↗</a>
           </div>
-          <p style="margin-top:1.25rem;font-size:.82rem;color:var(--txt3);display:flex;align-items:center;gap:.5rem;"><i
-              class="fas fa-info-circle" style="color:var(--cyan)"></i>Other languages/libraries (JS, React, etc.) are
-            used via <strong style="color:var(--violet-l)">AI-assisted vibe coding</strong> — see Web, Mobile &amp;
-            Backend tab.</p>
+          <ul class="stack"><li>FastAPI</li><li>Pydantic</li><li>SQLAlchemy 2.0</li><li>Alembic</li><li>PostgreSQL</li><li>SQLite</li></ul>
         </div>
-
-        <!-- Data Science & ML -->
-        <div class="panel" id="panel-ds">
-          <div class="bars">
-            <div class="bar-row">
-              <div class="bar-hd"><span class="bar-name"><i class="fas fa-table"></i>Pandas &amp; NumPy</span><span
-                  class="bar-pct">82%</span></div>
-              <div class="bar-track">
-                <div class="bar-fill" data-pct="82"></div>
-              </div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-hd"><span class="bar-name"><i class="fas fa-brain"></i>Scikit-learn</span><span
-                  class="bar-pct">75%</span></div>
-              <div class="bar-track">
-                <div class="bar-fill" data-pct="75"></div>
-              </div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-hd"><span class="bar-name"><i class="fas fa-chart-bar"></i>Matplotlib &amp;
-                  Seaborn</span><span class="bar-pct">72%</span></div>
-              <div class="bar-track">
-                <div class="bar-fill" data-pct="72"></div>
-              </div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-hd"><span class="bar-name"><i class="fas fa-flask"></i>Jupyter Notebook</span><span
-                  class="bar-pct">80%</span></div>
-              <div class="bar-track">
-                <div class="bar-fill" data-pct="80"></div>
-              </div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-hd"><span class="bar-name"><i class="fas fa-robot"></i>ML Pipelines &amp; EDA</span><span
-                  class="bar-pct">70%</span></div>
-              <div class="bar-track">
-                <div class="bar-fill" data-pct="70"></div>
-              </div>
-            </div>
+      </article>
+      <article class="panel" id="panel-ds" aria-labelledby="tab-ds">
+        <div class="practice">
+          <div><h3>Document processing and machine learning</h3><p>My work ranges from parsing résumés in memory to exploring churn patterns in banking data and evaluating regression models.</p>
+            <a href="https://github.com/Shivansh-mishraji/BankChurners-DataAnalyzer">Review the churn analysis ↗</a>
           </div>
+          <ul class="stack"><li>PyMuPDF</li><li>Gemini</li><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>Matplotlib</li><li>Seaborn</li><li>Jupyter</li></ul>
         </div>
-
-        <!-- Web & Backend Engineering -->
-        <div class="panel" id="panel-web">
-          <div class="tags-g">
-            <span class="stag"><i class="fas fa-server"></i>FastAPI (Async REST APIs)</span>
-            <span class="stag"><i class="fas fa-database"></i>SQLAlchemy 2.0 ORM</span>
-            <span class="stag"><i class="fas fa-shield-alt"></i>Pydantic v2 Validation</span>
-            <span class="stag"><i class="fab fa-react"></i>React 19 &amp; Vite</span>
-            <span class="stag"><i class="fas fa-brain"></i>Google Gemini 2.5 Flash API</span>
-            <span class="stag"><i class="fas fa-file-pdf"></i>PyMuPDF Stream Engine</span>
-            <span class="stag"><i class="fab fa-python"></i>Python 3.12</span>
-            <span class="stag"><i class="fas fa-globe"></i>Streamlit</span>
-            <span class="stag"><i class="fas fa-cloud-upload-alt"></i>Vercel</span>
-            <span class="stag"><i class="fas fa-server"></i>Render</span>
+      </article>
+      <article class="panel" id="panel-tools" aria-labelledby="tab-tools">
+        <div class="practice">
+          <div><h3>Testing API behavior</h3><p>I use isolated test data to check how APIs handle invalid inputs and simulate provider failures to exercise fallback paths.</p>
+            <a href="https://github.com/Shivansh-mishraji/AI-Powered-Resume-Analyzer">View the analyzer repository ↗</a>
           </div>
+          <ul class="stack"><li>Pytest</li><li>FastAPI TestClient</li><li>Git</li><li>GitHub Actions</li><li>Docker</li><li>Postman</li><li>Render</li><li>Vercel</li></ul>
         </div>
-
-        <!-- Tools, Testing & Systems -->
-        <div class="panel" id="panel-tools">
-          <div class="tags-g">
-            <span class="stag"><i class="fab fa-git-alt"></i>Git &amp; GitHub</span>
-            <span class="stag"><i class="fas fa-vial"></i>Pytest (Automated Testing)</span>
-            <span class="stag"><i class="fab fa-docker"></i>Docker Containerization</span>
-            <span class="stag"><i class="fas fa-database"></i>PostgreSQL &amp; SQLite</span>
-            <span class="stag"><i class="fas fa-layer-group"></i>ACID Transactions</span>
-            <span class="stag"><i class="fas fa-sitemap"></i>B-Tree Indexes</span>
-            <span class="stag"><i class="fas fa-code"></i>VS Code</span>
-            <span class="stag"><i class="fas fa-flask"></i>Postman</span>
-            <span class="stag"><i class="fab fa-google"></i>Google Colab</span>
+      </article>
+      <article class="panel" id="panel-web" aria-labelledby="tab-web">
+        <div class="practice">
+          <div><h3>Interfaces for technical tools</h3><p>DevOrbit turns a learning plan into an interactive skill map. The résumé analyzer turns an API response into a report a candidate can act on.</p>
+            <a href="https://github.com/Shivansh-mishraji/devorbit">Browse DevOrbit ↗</a>
           </div>
+          <ul class="stack"><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Vite</li><li>WebGL</li><li>Streamlit</li></ul>
         </div>
-
-        <!-- Soft Skills -->
-        <div class="panel" id="panel-soft">
-          <div class="tags-g">
-            <span class="stag">🎯 Logical Thinking</span>
-            <span class="stag">🧩 Problem Solving</span>
-            <span class="stag">🤝 Team Collaboration</span>
-            <span class="stag">⚡ Fast Learner</span>
-            <span class="stag">🎤 Public Speaking</span>
-            <span class="stag">🧠 Systems Thinking</span>
-            <span class="stag">🚀 Builder Mindset</span>
-            <span class="stag">🎨 Creative Prototyping</span>
+      </article>
+      <article class="panel" id="panel-soft" aria-labelledby="tab-soft">
+        <div class="practice">
+          <div><h3>Explaining engineering decisions</h3><p>I pitched the Nyaya Mitra concept at ENTREPRENIA and worked with a team on the résumé analyzer. My learning logs document mistakes and the reasoning behind each fix.</p>
+            <a href="https://github.com/Shivansh-mishraji/fastapi-aiml-deep-dive">Read the engineering notes ↗</a>
           </div>
+          <ul class="stack"><li>Teamwork</li><li>Public speaking</li><li>Prototyping</li><li>Problem solving</li></ul>
         </div>
-      </div>
+      </article>
     </div>
   </section>
   <section id="experience">
     <div class="con">
       <span class="lbl">Background</span>
-      <h2 class="ttl">My journey.</h2>
+      <h2 class="ttl">My journey</h2>
       <div class="story">
         <div>
           <small id="focus">2026 · Independent development</small>
@@ -430,7 +375,7 @@
   <section id="resume">
     <div class="con">
       <span class="lbl">Career profile</span>
-      <h2 class="ttl">Résumé &amp; credentials.</h2>
+      <h2 class="ttl">Résumé &amp; credentials</h2>
       <div class="library">
         <article>
           <h3>Résumé library</h3>
