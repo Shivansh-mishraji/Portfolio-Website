@@ -302,7 +302,32 @@ section:not(#hero) {content-visibility:visible; padding:74px 6%}
   .internship h3 {font-size:21px}
 }
 
-.cert-list {list-style:none; margin:18px 0; border-top:1px solid var(--border)}
+.credential-group {border-top:1px solid var(--border)}
+.credential-group:first-of-type {margin-top:20px}
+.credential-group summary {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:16px 0;
+  list-style:none;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:550;
+}
+.credential-group summary::-webkit-details-marker {display:none}
+.credential-group summary span {color:var(--txt2); font:12px var(--mono)}
+.credential-group summary::after {content:"+"; margin-left:auto; color:var(--violet-l); font:18px var(--mono)}
+.credential-group[open] summary::after {content:"−"}
+.credential-group[open] summary, .credential-group summary:hover {color:var(--violet-l)}
+.cert-list {list-style:none; margin:0 0 10px}
+.cert-list li small {display:block; color:var(--txt2); margin-top:3px; font-size:12px}
+.cert-list li:last-child {border-bottom:0}
+.extra-achievements {margin-top:18px}
+.extra-achievements .references {margin-top:20px}
+@media(max-width:480px) {
+  #certifications {padding:18px}
+  .credential-group summary {font-size:14px}
+}
 .cert-list li {
   position:relative;
   padding:11px 0 11px 20px;
