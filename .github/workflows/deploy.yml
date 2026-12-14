@@ -34,11 +34,38 @@ jobs:
       - name: Build project 🏗️
         run: npm run build
 
+      - name: Check anonymous preview access
+        if: github.event_name == 'pull_request' && github.head_ref == 'feat/interactive-portfolio'
+        run: |
+          for url in https://resume-webpage-git-feat-inte-56b2fd-shivansh-mishrajis-projects.vercel.app/ https://resume-webpage-ashy.vercel.app/ https://shivansh-mishraji.github.io/Portfolio-Website/; do
+            echo "Checking $url"
+            curl --max-time 15 -sSL -w "HTTP %{http_code} redirects=%{num_redirects}\\n" "$url" -o "$RUNNER_TEMP/preview-check.html" || continue
+            grep -Eo '<title>[^<]{1,120}|class="sculpture"|class="pipeline"|Vercel Authentication|DEPLOYMENT_NOT_FOUND' "$RUNNER_TEMP/preview-check.html" | head -6 || true
+          done
+
       - name: Check built portfolio in Chrome
         if: github.event_name == 'pull_request'
         run: |
-          npm install --prefix "$RUNNER_TEMP/portfolio-check" --no-audit --no-fund playwright-core@1.51.1
+          npm install --prefix "$RUNNER_TEMP/portfolio-check" --no-audit --no-fund playwright-core@1.51.1 esbuild@0.25.12
           npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          mkdir -p "$RUNNER_TEMP/preview"
+          cp dist/resume*.html "$RUNNER_TEMP/preview/"
+          "$RUNNER_TEMP/portfolio-check/node_modules/.bin/esbuild" src/sculpture.js --bundle --minify --format=iife --outfile="$RUNNER_TEMP/knot.js"
+          node --input-type=module <<'JS'
+          import { readFileSync, writeFileSync } from 'node:fs'
+          const read = path => readFileSync(path, 'utf8')
+          const tmp = process.env.RUNNER_TEMP
+          const photo = 'data:image/jpeg;base64,' + readFileSync('Passport_size_photo.jpeg').toString('base64')
+          const html = read('index.html')
+            .replaceAll('./Passport_size_photo.jpeg', photo)
+            .replace(/<link rel="stylesheet" href=".\/src\/(\w+).css">/g, (_, name) => '<style>' + read('src/' + name + '.css') + '</style>')
+            .replace(/<script type="module" src=".\/src\/(\w+).js"><\/script>/g, (_, name) => {
+              const js = read(name === 'main' ? 'src/main.js' : tmp + '/knot.js')
+              return '<script>' + js.replaceAll('</script', '<\\/script') + '</script>'
+            })
+          writeFileSync(tmp + '/preview/index.html', html)
+          JS
+          sed -i 's|href="./#resume"|href="./index.html#resume"|g' "$RUNNER_TEMP"/preview/resume*.html
           cd "$RUNNER_TEMP/portfolio-check"
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict'
@@ -54,7 +81,7 @@ jobs:
             let sent = 0
             await page.route('**/*', route => {
               const url = new URL(route.request().url())
-              if (url.hostname === '127.0.0.1') return route.continue()
+              if (url.protocol === 'file:' || url.hostname === '127.0.0.1') return route.continue()
               if (url.hostname === 'formsubmit.co' && url.pathname.startsWith('/ajax/')) {
                 sent++
                 return route.fulfill({
@@ -111,11 +138,22 @@ jobs:
               await page.click('a[href="./#resume"]')
               await page.waitForSelector('#resume')
             }
+            await page.goto('file://' + process.env.RUNNER_TEMP + '/preview/index.html')
+            await page.waitForSelector('.sculpture.ready')
+            assert.ok(await page.locator('.story img').evaluate(img => img.naturalWidth > 0))
             assert.deepEqual(errors, [])
           } finally {
             await browser.close()
           }
           JS
+
+      - name: Downloadable portfolio preview
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-preview
+          path: ${{ runner.temp }}/preview/
+          retention-days: 14
 
       - name: Deploy to GitHub Pages 🚀
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
