@@ -132,7 +132,7 @@ jobs:
             assert.equal(await page.inputValue('#fm'), '')
             const resumes = await page.locator('.library a[href*="resume-"]').evaluateAll(links => links.map(a => a.href))
             assert.equal(resumes.length, 6)
-            const roles = new Set(['Python Backend Engineer', 'AI Engineer', 'Software Engineer'])
+            const roles = new Set(['Python Backend Engineer', 'AI Engineer', 'Software Engineer', 'Machine Learning Engineer', 'Data Scientist', 'Data Analyst'])
             for (const url of resumes) {
               assert.equal((await page.goto(url)).status(), 200)
               assert.ok(await page.isVisible('button[onclick*="print"]'))
