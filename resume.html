@@ -1,580 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Shivansh Mishra — Software Engineering · Python &amp; AI Résumé</title>
-  <meta name="description" content="Third-year B.Tech CSE student building PlaceTrack and available for internships and entry-level jobs."/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-  <style>
-    /* ==========================================================================
-       STRICT 1-PAGE ATS RESUME STYLING
-       ========================================================================== */
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: #f1f5f9;
-      color: #0f172a;
-      font-size: 9.6px;
-      line-height: 1.34;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
-    }
-
-    /* Screen Navigation Bar (Hidden in Print / PDF) */
-    .web-bar {
-      max-width: 800px;
-      margin: 0.85rem auto 0.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 0.5rem;
-    }
-
-    .web-bar-left {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .badge-ats {
-      background: #ecfdf5;
-      color: #047857;
-      border: 1px solid #a7f3d0;
-      padding: 0.2rem 0.55rem;
-      border-radius: 9999px;
-      font-size: 0.68rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    .badge-ats::before {
-      content: "✓";
-      font-weight: 800;
-    }
-
-    .web-bar-right {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .btn {
-      padding: 0.38rem 0.8rem;
-      border-radius: 5px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      border: none;
-      transition: all 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .btn-dark {
-      background: #0f172a;
-      color: #ffffff;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    }
-
-    .btn-dark:hover {
-      background: #1e293b;
-    }
-
-    .btn-ghost {
-      background: #ffffff;
-      color: #475569;
-      border: 1px solid #cbd5e1;
-    }
-
-    .btn-ghost:hover {
-      background: #f8fafc;
-      color: #0f172a;
-    }
-
-    /* Resume Document Canvas */
-    .page {
-      max-width: 800px;
-      margin: 0 auto 1.5rem;
-      background: #ffffff;
-      padding: 22px 34px;
-      box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.07);
-      border-radius: 4px;
-      position: relative;
-    }
-
-    /* Top Accent Line */
-    .page::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: #0f172a;
-      border-radius: 4px 4px 0 0;
-    }
-
-    /* ==========================================================================
-       HEADER & CONTACT SECTION
-       ========================================================================== */
-    .header {
-      text-align: center;
-      margin-bottom: 7px;
-      padding-bottom: 5px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .name {
-      font-size: 20px;
-      font-weight: 800;
-      color: #0f172a;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 1.5px;
-      text-transform: uppercase;
-    }
-
-    .title-line {
-      font-size: 10px;
-      font-weight: 600;
-      color: #2563eb;
-      letter-spacing: 0.02em;
-      margin-bottom: 3.5px;
-      text-transform: uppercase;
-    }
-
-    .contact-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 2px 7px;
-      font-size: 9.2px;
-      color: #475569;
-      line-height: 1.25;
-    }
-
-    .contact-row a {
-      color: #0f172a;
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .contact-row a:hover {
-      color: #2563eb;
-      text-decoration: underline;
-    }
-
-    .contact-sep {
-      color: #cbd5e1;
-    }
-
-    /* ==========================================================================
-       SECTION HEADERS (STANDARD ATS PARSEABLE)
-       ========================================================================== */
-    .section {
-      margin-bottom: 6px;
-    }
-
-    .section:last-child {
-      margin-bottom: 0;
-    }
-
-    .section-title {
-      font-size: 10.2px;
-      font-weight: 700;
-      color: #0f172a;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border-bottom: 1.4px solid #0f172a;
-      padding-bottom: 1.2px;
-      margin-bottom: 4px;
-    }
-
-    /* ==========================================================================
-       CONTENT ITEMS & BULLETS
-       ========================================================================== */
-    .summary-text {
-      font-size: 9.2px;
-      color: #1e293b;
-      line-height: 1.34;
-      text-align: justify;
-    }
-
-    .item {
-      margin-bottom: 4px;
-    }
-
-    .item:last-child {
-      margin-bottom: 0;
-    }
-
-    .item-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 1px;
-    }
-
-    .item-title {
-      font-size: 10px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .item-date {
-      font-size: 9.2px;
-      font-weight: 600;
-      color: #475569;
-      white-space: nowrap;
-    }
-
-    .item-sub {
-      font-size: 9px;
-      font-weight: 600;
-      color: #334155;
-      margin-bottom: 2px;
-    }
-
-    .item-sub .tech-stack {
-      font-weight: 500;
-      color: #2563eb;
-    }
-
-    .link-badge {
-      display: inline-block;
-      font-size: 8.5px;
-      font-weight: 600;
-      color: #2563eb;
-      text-decoration: none;
-      margin-left: 3px;
-      border-bottom: 1px dotted #2563eb;
-    }
-
-    .link-badge:hover {
-      color: #1d4ed8;
-      border-bottom-style: solid;
-    }
-
-    /* Strict ATS Bullets */
-    ul.bullets {
-      list-style-type: none;
-      padding-left: 11px;
-    }
-
-    ul.bullets li {
-      position: relative;
-      margin-bottom: 1.5px;
-      font-size: 9.1px;
-      color: #1e293b;
-      line-height: 1.32;
-      text-align: justify;
-    }
-
-    ul.bullets li::before {
-      content: "•";
-      position: absolute;
-      left: -8px;
-      color: #0f172a;
-      font-weight: 800;
-      font-size: 9.5px;
-    }
-
-    ul.bullets li strong {
-      font-weight: 600;
-      color: #0f172a;
-    }
-
-    /* Skills Category */
-    .skills-category {
-      margin-bottom: 2px;
-      font-size: 9.1px;
-      line-height: 1.32;
-      color: #1e293b;
-    }
-
-    .skills-category strong {
-      font-weight: 700;
-      color: #0f172a;
-      display: inline-block;
-      min-width: 140px;
-    }
-
-    /* Certifications Grid */
-    .cert-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 9.1px;
-      margin-bottom: 1.5px;
-      color: #1e293b;
-    }
-
-    .cert-item strong {
-      font-weight: 600;
-      color: #0f172a;
-    }
-
-    .cert-issuer {
-      color: #475569;
-      font-weight: 500;
-    }
-
-    /* ==========================================================================
-       PRINT STYLESHEET (GUARANTEED STRICT 1-PAGE A4 & LETTER)
-       ========================================================================== */
-    @page {
-      size: A4 portrait;
-      margin: 0.25in 0.35in;
-    }
-
-    @media print {
-      html, body {
-        background: #ffffff !important;
-        color: #000000 !important;
-        font-size: 8.9px !important;
-        line-height: 1.28 !important;
-        height: auto !important;
-        overflow: visible !important;
-      }
-
-      .web-bar {
-        display: none !important;
-      }
-
-      .page {
-        box-shadow: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        max-width: 100% !important;
-        border-radius: 0 !important;
-      }
-
-      .page::before {
-        display: none !important;
-      }
-
-      .header {
-        margin-bottom: 5px !important;
-        padding-bottom: 3px !important;
-      }
-
-      .name {
-        font-size: 18px !important;
-        color: #000000 !important;
-      }
-
-      .title-line {
-        color: #000000 !important;
-        font-size: 9.4px !important;
-        margin-bottom: 2px !important;
-      }
-
-      .section {
-        margin-bottom: 5px !important;
-        page-break-inside: avoid !important;
-      }
-
-      .section-title {
-        color: #000000 !important;
-        border-bottom-color: #000000 !important;
-        margin-bottom: 3px !important;
-        font-size: 9.6px !important;
-        padding-bottom: 1px !important;
-      }
-
-      .item {
-        margin-bottom: 3px !important;
-        page-break-inside: avoid !important;
-      }
-
-      .item-title {
-        color: #000000 !important;
-        font-size: 9.5px !important;
-      }
-
-      .item-sub .tech-stack {
-        color: #000000 !important;
-      }
-
-      .link-badge {
-        color: #000000 !important;
-        text-decoration: none !important;
-        border-bottom: none !important;
-      }
-
-      .contact-row a {
-        color: #000000 !important;
-        text-decoration: none !important;
-      }
-
-      ul.bullets li {
-        font-size: 8.8px !important;
-        line-height: 1.26 !important;
-        color: #000000 !important;
-        margin-bottom: 1px !important;
-      }
-
-      .summary-text, .skills-category, .cert-item {
-        font-size: 8.8px !important;
-        color: #000000 !important;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shivansh Mishra — Software Engineer Resume</title>
+  <link rel="stylesheet" href="./resume.css">
 </head>
 <body>
-
-<!-- Web Navigation & Actions Bar (Hidden in Print / PDF export) -->
-<div class="web-bar">
-  <div class="web-bar-left">
-    <a href="./#resume" class="btn btn-ghost">← Back to Portfolio</a>
-    <span class="badge-ats">Print-friendly résumé</span>
-  </div>
-  <div class="web-bar-right">
-    <button class="btn btn-dark" onclick="window.print()">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-      Save as PDF / Print
-    </button>
-  </div>
-</div>
-
-<!-- Resume Canvas -->
-<div class="page">
-
-  <!-- HEADER -->
-  <header class="header">
-    <h1 class="name">Shivansh Mishra</h1>
-    <div class="title-line">B.Tech CSE · Third Year · Software Engineering · Python &amp; AI</div>
-    <div class="contact-row">
-      <span>Lucknow, UP, India</span>
-      <span class="contact-sep">|</span>
-      <a href="tel:+919651165190">+91 9651165190</a>
-      <span class="contact-sep">|</span>
-      <a href="mailto:shivanshmishraji90@gmail.com">shivanshmishraji90@gmail.com</a>
-      <span class="contact-sep">|</span>
-      <a href="https://linkedin.com/in/shivansh-mishra-132b97358" target="_blank" rel="noopener noreferrer">linkedin.com/in/shivansh-mishra-132b97358</a>
-      <span class="contact-sep">|</span>
-      <a href="https://github.com/shivansh-mishraji" target="_blank" rel="noopener noreferrer">github.com/shivansh-mishraji</a>
-    </div>
-    <div class="contact-row" style="margin-top: 1.5px;">
-      <a href="https://leetcode.com/u/Shivansh-123/" target="_blank" rel="noopener noreferrer">leetcode.com/u/Shivansh-123</a>
-      <span class="contact-sep">|</span>
-      <a href="https://www.hackerrank.com/profile/shivanshmishra83" target="_blank" rel="noopener noreferrer">hackerrank.com/profile/shivanshmishra83</a>
-      <span class="contact-sep">|</span>
-      <a href="./">Portfolio</a>
-    </div>
-  </header>
-
-  <!-- PROFESSIONAL SUMMARY -->
-  <section class="section">
-    <h2 class="section-title">Professional Summary</h2>
-    <p class="summary-text">Third-year Computer Science and Engineering student seeking software engineering internships and entry-level positions. I’m developing PlaceTrack, a Python application tracker for students. I also build and test REST APIs, develop interactive tools and practice data structures and algorithms.</p>
-  </section>
-
-  <section class="section">
-    <h2 class="section-title">Technical Skills</h2>
-    <div class="skills-category"><strong>Languages</strong><span>Python, SQL, C, JavaScript</span></div>
-    <div class="skills-category"><strong>Backend &amp; databases</strong><span>FastAPI, REST, Pydantic, SQLAlchemy, Alembic, SQLite, PostgreSQL</span></div>
-    <div class="skills-category"><strong>AI &amp; data</strong><span>Gemini API, PyMuPDF, pandas, NumPy, scikit-learn</span></div>
-    <div class="skills-category"><strong>Testing &amp; tools</strong><span>Pytest, Git, GitHub Actions, Docker, Postman, React, Vite</span></div>
-  </section>
-  <section class="section">
-    <h2 class="section-title">Selected Projects</h2>
-    <div class="item">
-      <div class="item-header">
-        <span class="item-title">PlaceTrack — Internship and Job Application Tracker</span>
-        <span class="item-date">2026 – Present</span>
-      </div>
-      <div class="item-sub">Flagship project · In active development · Python CLI
-        <a class="link-badge" href="https://github.com/Shivansh-mishraji/PlaceTrack">[GitHub]</a>
-      </div>
-      <ul class="bullets">
-        <li>Built a menu-driven CLI to add, view, search, filter, edit and delete application records during a session.</li>
-        <li>Validate required fields, dates and five application statuses. Display the selected record and require confirmation before deleting it.</li>
-        <li>Active development continues on the CLI. Planned milestones include persistent storage, a relational database and a REST API.</li>
+  <nav aria-label="Résumé controls">
+    <a href="./#resume">Back to portfolio</a>
+    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+  </nav>
+  <main>
+    <header>
+      <h1>Shivansh Mishra</h1>
+      <p>Software Engineer</p>
+      <address>
+        <span>Lucknow, India</span>
+        <a href="tel:+919651165190">+91 96511 65190</a>
+        <a href="mailto:shivanshmishraji90@gmail.com">shivanshmishraji90@gmail.com</a>
+        <a href="https://github.com/Shivansh-mishraji">GitHub</a>
+        <a href="https://www.linkedin.com/in/shivansh-mishra-132b97358/">LinkedIn</a>
+        <a href="https://leetcode.com/u/Shivansh-123/">LeetCode</a>
+      </address>
+    </header>
+    <p>Third-year computer science student seeking software engineering internships and entry-level roles. Built a Python application tracker and an interactive learning platform, and led a team delivering an AI résumé analyzer.</p>
+    <section>
+      <h2>Education</h2>
+      <h3>Babu Banarasi Das University, Lucknow<span>Expected May 2028</span></h3>
+      <p>B.Tech in Computer Science and Engineering · Cloud Computing and Machine Learning · CGPA 8.0+/10</p>
+    </section>
+    <section>
+      <h2>Technical skills</h2>
+      <p><strong>Languages:</strong> Python, SQL, JavaScript, C</p>
+      <p><strong>Development:</strong> FastAPI, React, REST APIs, PostgreSQL, SQLite, SQLAlchemy, Git, Docker, Pytest</p>
+      <p><strong>Foundations:</strong> Data structures, algorithms, object-oriented programming, database design</p>
+    </section>
+    <section>
+      <h2>Selected projects</h2>
+      <h3><a href="https://github.com/Shivansh-mishraji/PlaceTrack">PlaceTrack · Application tracker</a><span>Python CLI · In active development</span></h3>
+      <ul>
+        <li>Built a menu-driven tool to create, search, filter, edit and delete internship applications in memory.</li>
+        <li>Reused validation for new records and edits, checking required fields, calendar dates and five allowed statuses. Added a confirmation step that shows the record before deletion.</li>
       </ul>
-    </div>
-    <div class="item">
-      <div class="item-header"><span class="item-title">AI Resume Analyzer</span><span class="item-date">2026</span></div>
-      <div class="item-sub">FastAPI, PyMuPDF, React, Pytest
-        <a class="link-badge" href="https://github.com/Shivansh-mishraji/AI-Powered-Resume-Analyzer">[GitHub]</a>
-        <a class="link-badge" href="https://ai-powered-resume-analyzer-pi.vercel.app/">[Live demo]</a>
-      </div>
-      <ul class="bullets">
-        <li>Led a team building a résumé comparison tool that identifies skill gaps against job descriptions and exports PDF reports.</li>
-        <li>Parsed PDFs in memory and added rule-based scoring for requests without a model key. Tested invalid documents and simulated provider failures with Pytest.</li>
+      <h3><a href="https://github.com/Shivansh-mishraji/devorbit">DevOrbit · Interview preparation</a><span>JavaScript, WebGL</span></h3>
+      <ul>
+        <li>Built an interactive map of engineering skills with branching lessons, interview questions and locally saved progress. Connected 60 lessons to exercises and interview checkpoints.</li>
       </ul>
-    </div>
-    <div class="item">
-      <div class="item-header"><span class="item-title">DevOrbit — Engineering Interview Preparation</span><span class="item-date">2026</span></div>
-      <div class="item-sub">JavaScript, WebGL
-        <a class="link-badge" href="https://github.com/Shivansh-mishraji/devorbit">[GitHub]</a>
-        <a class="link-badge" href="https://devorbit-theta.vercel.app/">[Live demo]</a>
-      </div>
-      <ul class="bullets"><li>Built an interactive skill map with branching lessons, practice questions and locally saved progress for backend and software engineering students.</li></ul>
-    </div>
-  </section>
-  <section class="section">
-    <h2 class="section-title">Internship Experience</h2>
-    <div class="item">
-      <div class="item-header">
-        <span class="item-title">Data Analytics with AI Intern — BharatCares</span>
-        <span class="item-date">Aug – Sep 2026</span>
-      </div>
-      <ul class="bullets">
-        <li>Selected for a six-week remote IBM SkillsBuild internship with AICTE. Compared logistic regression, random forest and XGBoost on 7,043 telecom customer records for a <a href="https://github.com/Shivansh-mishraji/customer-churn-prediction">churn prediction project</a>.</li>
-        <li>Evaluated test predictions with ROC curves and a confusion matrix. XGBoost reached approximately 84% accuracy and 0.89 ROC AUC.</li>
+      <h3><a href="https://github.com/Shivansh-mishraji/AI-Powered-Resume-Analyzer">AI Resume Analyzer · Team lead</a><span>FastAPI, PyMuPDF, React, Pytest</span></h3>
+      <ul>
+        <li>Led a team building a tool that compares résumés with job descriptions and exports a PDF report of missing skills.</li>
+        <li>Parsed PDFs in memory and added rule-based scoring for requests without an API key. Tested invalid documents and simulated provider failures with Pytest.</li>
       </ul>
-    </div>
-    <div class="item">
-      <div class="item-header">
-        <span class="item-title">Generative AI Virtual Intern — IBMMooc</span>
-        <span class="item-date">Feb – Mar 2026</span>
-      </div>
-      <ul class="bullets"><li>Studied generative AI fundamentals and explored how generative models support AI applications.</li></ul>
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section class="section">
-    <h2 class="section-title">Education</h2>
-    <div class="item">
-      <div class="item-header">
-        <span class="item-title">Babu Banarasi Das University, Lucknow</span>
-        <span class="item-date">Jul 2024 – May 2028 (expected)</span>
-      </div>
-      <div class="item-sub">
-        Bachelor of Technology in Computer Science &amp; Engineering &bull; <em>Specialization: Cloud Computing &amp; Machine Learning</em>
-      </div>
-      <ul class="bullets">
-        <li><strong>Academic Standing:</strong> Current CGPA: <strong>8.0+ / 10</strong>.</li>
-        <li><strong>Core Coursework:</strong> Data Structures &amp; Algorithms, Database Management Systems (DBMS), Operating Systems, Computer Networks, System Design, Object-Oriented Programming (OOP), Cloud Architecture.</li>
+    </section>
+    <section>
+      <h2>Internship experience</h2>
+      <h3>Data Analytics with AI Intern · BharatCares<span>Aug – Sep 2026</span></h3>
+      <ul>
+        <li>Compared logistic regression, random forest and XGBoost on 7,043 telecom customer records in the six-week IBM SkillsBuild internship with AICTE.</li>
+        <li>XGBoost performed best on the <a href="https://github.com/Shivansh-mishraji/customer-churn-prediction">churn prediction project</a>, with approximately 84% test accuracy and a ROC AUC of 0.89.</li>
+        <li>Prepared and explored telecom customer data with pandas and visualized churn patterns before modeling.</li>
       </ul>
-    </div>
-  </section>
-
-  <!-- CERTIFICATIONS & ACHIEVEMENTS -->
-  <section class="section">
-    <h2 class="section-title">Selected Certifications</h2>
-    <ul class="bullets">
-      <li>Certificate Program in Applied AI (Statistics to NLP) · Generative AI Essentials: Using LLMs to Work with Data</li>
-      <li>Python Essentials 1 · Data Fundamentals · Claude Code in Action · HackerRank Python and Problem Solving</li>
-    </ul>
-  </section>
-
-</div>
-
+      <h3>Generative AI Virtual Intern · IBMMooc<span>Feb – Mar 2026</span></h3>
+      <ul>
+        <li>Studied generative AI fundamentals and explored how applications use generative models.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Selected certifications</h2>
+      <p>Cisco · Python Essentials 1 | HackerRank · Problem Solving and Python | Anthropic · Claude Code in Action</p>
+    </section>
+  </main>
 </body>
 </html>
