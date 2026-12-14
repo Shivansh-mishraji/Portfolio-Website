@@ -439,8 +439,8 @@
 <!-- Web Navigation & Actions Bar (Hidden in Print / PDF export) -->
 <div class="web-bar">
   <div class="web-bar-left">
-    <a href="/Portfolio-Website/" class="btn btn-ghost">← Back to Portfolio</a>
-    <span class="badge-ats">100% ATS Single-Page &bull; Ready to Apply</span>
+    <a href="./#resume" class="btn btn-ghost">← Back to Portfolio</a>
+    <span class="badge-ats">Print-friendly résumé</span>
   </div>
   <div class="web-bar-right">
     <button class="btn btn-dark" onclick="window.print()">
@@ -473,7 +473,7 @@
       <span class="contact-sep">|</span>
       <a href="https://www.hackerrank.com/profile/shivanshmishra83" target="_blank" rel="noopener noreferrer">hackerrank.com/profile/shivanshmishra83</a>
       <span class="contact-sep">|</span>
-      <a href="https://shivansh-mishraji.github.io/Portfolio-Website/" target="_blank" rel="noopener noreferrer">shivansh-mishraji.github.io/Portfolio-Website</a>
+      <a href="./">Portfolio</a>
     </div>
   </header>
 
@@ -481,7 +481,7 @@
   <section class="section">
     <h2 class="section-title">Professional Summary</h2>
     <p class="summary-text">
-      Pre-final year B.Tech Computer Science student specializing in Backend AI Architecture, Distributed Systems, and High-Throughput APIs. Demonstrated expertise in building resilient asynchronous microservices using <strong>FastAPI, SQLAlchemy 2.0 ORM, PostgreSQL</strong>, and <strong>Google Gemini LLM</strong> pipelines. Experienced in in-memory binary stream parsing (PyMuPDF), zero-retention BYOK security protocols, and deterministic AST fallback engines backed by <strong>38 passing Pytest unit tests</strong>. Proficient in algorithmic problem solving (LeetCode &amp; HackerRank) and production containerization with Docker and GitHub Actions CI/CD.
+      Pre-final year B.Tech Computer Science student specializing in Backend AI Architecture, Distributed Systems, and High-Throughput APIs. Demonstrated expertise in building resilient asynchronous microservices using <strong>FastAPI, SQLAlchemy 2.0 ORM, PostgreSQL</strong>, and <strong>Google Gemini LLM</strong> pipelines. Experienced in in-memory binary stream parsing (PyMuPDF), zero-retention BYOK security protocols, and deterministic AST fallback engines backed by <strong>automated Pytest tests</strong>. Proficient in algorithmic problem solving (LeetCode &amp; HackerRank) and production containerization with Docker and GitHub Actions CI/CD.
     </p>
   </section>
 
@@ -502,7 +502,7 @@
     </div>
     <div class="skills-category">
       <strong>DevOps, Testing &amp; Cloud:</strong>
-      <span>Pytest (38 Unit Tests, Mocking, Coverage), Docker, Git, GitHub Actions (CI/CD Workflows), Vercel, Render, Linux / Bash, Postman</span>
+      <span>Pytest (Unit Tests, Mocking, Coverage), Docker, Git, GitHub Actions (CI/CD Workflows), Vercel, Render, Linux / Bash, Postman</span>
     </div>
     <div class="skills-category">
       <strong>Core Computer Science:</strong>
@@ -523,14 +523,14 @@
       <div class="item-sub">
         <span class="tech-stack">FastAPI (Async), Google Gemini 2.5 Flash, PyMuPDF, React 19, Vite, Pydantic v2, Pytest, Vercel</span>
         <a href="https://ai-powered-resume-analyzer-pi.vercel.app/" target="_blank" rel="noopener noreferrer" class="link-badge">[Live Demo]</a>
-        <a href="https://github.com/Shivansh-mishraji/AI-Powered-Resume-Analyzer.git" target="_blank" rel="noopener noreferrer" class="link-badge">[GitHub Repo]</a>
+        <a href="https://github.com/Shivansh-mishraji/AI-Powered-Resume-Analyzer" target="_blank" rel="noopener noreferrer" class="link-badge">[GitHub Repo]</a>
       </div>
       <ul class="bullets">
         <li><strong>High-Throughput Intelligence Engine:</strong> Architected an asynchronous backend evaluating candidate resumes against job descriptions, returning multi-dimensional semantic compatibility scores in <strong>&lt; 1.8 seconds</strong>.</li>
         <li><strong>In-Memory Stream Processing:</strong> Implemented direct binary stream parsing via PyMuPDF (<code>fitz.open(stream=..., filetype='pdf')</code>) with reading-order sorting, eliminating disk I/O bottlenecks and guaranteeing <strong>zero temporary disk footprint</strong> (no files written to <code>/tmp</code>).</li>
         <li><strong>Zero-Retention BYOK Security:</strong> Engineered a Bring-Your-Own-Key protocol where Gemini API keys are passed transiently via the <code>X-Gemini-API-Key</code> HTTP header, processed exclusively in volatile RAM with zero database persistence.</li>
         <li><strong>Deterministic Dual-Engine Fallback:</strong> Designed an offline-capable AST rule engine that computes tokenized set-intersection match metrics ($[0, 100]\%$ bounded) whenever upstream LLM APIs encounter rate limits (HTTP 429) or network anomalies.</li>
-        <li><strong>Comprehensive Automated Testing:</strong> Authored a complete test suite of <strong>38 passing Pytest unit tests</strong> verifying Pydantic schema validation, mocked API failures, boundary conditions, and corrupt file guards (&lt; 50 character scanned-PDF detection).</li>
+        <li><strong>Comprehensive Automated Testing:</strong> Authored a complete test suite of <strong>automated Pytest tests</strong> verifying Pydantic schema validation, mocked API failures, boundary conditions, and corrupt file guards (&lt; 50 character scanned-PDF detection).</li>
       </ul>
     </div>
 
