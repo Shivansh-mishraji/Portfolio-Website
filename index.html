@@ -78,8 +78,8 @@
     <a href="#hero" class="logo" aria-label="Shivansh Mishra, home">SM<span style="color:var(--cyan)">.</span></a>
     <ul class="nav-ul">
       <li><a href="#projects">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="#skills">Toolkit</a></li>
       <li><a href="#experience">Journey</a></li>
       <li><a href="#resume">Résumé</a></li>
       <li><a href="#contact" class="nav-cta">Get in touch ↗</a></li>
@@ -90,8 +90,8 @@
 
   <nav class="mob-nav" id="mobnav" aria-label="Mobile navigation" hidden>
     <a href="#projects" onclick="closeNav()">Work</a>
+    <a href="#skills" onclick="closeNav()">Skills</a>
     <a href="#about" onclick="closeNav()">About</a>
-    <a href="#skills" onclick="closeNav()">Toolkit</a>
     <a href="#experience" onclick="closeNav()">Journey</a>
     <a href="#resume" onclick="closeNav()">Résumé</a>
     <a href="#contact" onclick="closeNav()">Get in touch ↗</a>
@@ -108,7 +108,7 @@
         <span class="open-to">Open to internships &amp; entry-level jobs</span>
         <h1>Shivansh<br><span>Mishra.</span></h1>
         <div class="position">Python Backend &amp; AI Engineer</div>
-        <p>I’m a third-year B.Tech CSE student building APIs with FastAPI and SQLAlchemy. My flagship project, PlaceTrack, helps students manage their job search.</p>
+        <p>I’m a third-year B.Tech CSE student building Python APIs with FastAPI and SQLAlchemy. I led the AI Resume Analyzer team and now develop PlaceTrack, a job application tracker.</p>
         <div class="actions">
           <a href="#projects">Explore PlaceTrack ↓</a>
           <a href="./resume-master.html">View résumé ↗</a>
@@ -285,24 +285,10 @@
       </details>
     </div>
   </section>
-  <section id="about">
-    <div class="con story">
-      <img src="./Passport_size_photo.jpeg" width="1024" height="1280" alt="Shivansh Mishra">
-      <div>
-        <span class="lbl">About me</span>
-        <h2 class="ttl">Behind the code</h2>
-        <p>I study Computer Science and Engineering at Babu Banarasi Das University in Lucknow, specializing in Cloud Computing and Machine Learning.</p>
-        <p>PlaceTrack started with a question I face as a student. How can I keep track of applications as they move from submission to interview? Building it in Python gives me a way to practice data modeling and think through what happens when users enter unexpected values.</p>
-        <p>My current focus is testing Python APIs, working with SQLAlchemy and Alembic, and building reliable fallbacks for AI applications.</p>
-        <p id="interests">Away from the keyboard, I enjoy cycling, cricket, gardening, travel, yoga, anime and music. I also follow robotics.</p>
-        <a href="#contact">Contact me ↗</a>
-      </div>
-    </div>
-  </section>
   <section id="skills">
     <div class="con">
       <span class="lbl">Technical toolkit</span>
-      <h2 class="ttl">Skills in practice</h2>
+      <h2 class="ttl">Engineering skills in practice</h2>
       <div class="tabs" role="group" aria-label="Skill areas">
         <button class="tab on" id="tab-core" aria-controls="panel-core" onclick="switchTab('core',this)">Backend</button>
         <button class="tab" id="tab-ds" aria-controls="panel-ds" onclick="switchTab('ds',this)">AI &amp; data</button>
@@ -313,7 +299,7 @@
       </div>
       <article class="panel on" id="panel-core" aria-labelledby="tab-core">
         <div class="practice">
-          <div><h3>Python APIs and persistence</h3><p>I use Pydantic to validate requests, SQLAlchemy to map related records and Alembic to keep schema changes reproducible.</p>
+          <div><h3>Python APIs and relational data</h3><p>I built FastAPI routes for users and applications. Pydantic validates incoming data, SQLAlchemy maps related records and Alembic tracks schema changes.</p>
             <a href="https://github.com/Shivansh-mishraji/Python-Learning-Journey">Explore the API exercises ↗</a>
           </div>
           <ul class="stack"><li>Python</li><li>SQL</li><li>REST APIs</li><li>FastAPI</li><li>Pydantic</li><li>SQLAlchemy 2.0</li><li>Alembic</li><li>PostgreSQL</li><li>SQLite</li></ul>
@@ -321,7 +307,8 @@
       </article>
       <article class="panel" id="panel-ds" aria-labelledby="tab-ds">
         <div class="practice">
-          <div><h3>Document processing and machine learning</h3><p>My work ranges from parsing résumés in memory to exploring churn patterns in banking data and evaluating regression models.</p>
+          <div><h3>AI integration and model evaluation</h3><p>For the résumé analyzer, I combined in-memory PDF parsing with model-assisted scoring and a rule-based fallback. In my ML projects, I compared regression models and explored patterns in customer churn.</p>
+            <a href="https://github.com/Shivansh-mishraji/AI-Powered-Resume-Analyzer">Explore the analyzer ↗</a> &nbsp; 
             <a href="https://github.com/Shivansh-mishraji/BankChurners-DataAnalyzer">Review the churn analysis ↗</a>
           </div>
           <ul class="stack"><li>LLM integration</li><li>PyMuPDF</li><li>Gemini</li><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>Matplotlib</li><li>Seaborn</li><li>Jupyter</li></ul>
@@ -360,8 +347,8 @@
           <ul class="stack"><li>Teamwork</li><li>Public speaking</li><li>Prototyping</li><li>Problem solving</li></ul>
         </div>
       </article>
-      <div class="roadmap">
-        <h3>What I’m learning next</h3>
+      <details class="roadmap index">
+        <summary>My learning roadmap for backend, AI and software engineering</summary>
         <div class="tracks">
           <article>
             <h4>Python backend</h4>
@@ -377,6 +364,20 @@
             <p>Deepen my understanding of time and space complexity, concurrency and system design. Practice integration testing, continuous delivery and monitoring with logs and latency metrics.</p>
           </article>
         </div>
+      </details>
+    </div>
+  </section>
+  <section id="about">
+    <div class="con story">
+      <img src="./Passport_size_photo.jpeg" width="1024" height="1280" alt="Shivansh Mishra">
+      <div>
+        <span class="lbl">About me</span>
+        <h2 class="ttl">Behind the code</h2>
+        <p>I study Computer Science and Engineering at Babu Banarasi Das University in Lucknow, specializing in Cloud Computing and Machine Learning.</p>
+        <p>PlaceTrack started with a question I face as a student. How can I keep track of applications as they move from submission to interview? Building it in Python gives me a way to practice data modeling and think through what happens when users enter unexpected values.</p>
+        <p>My current focus is testing Python APIs, working with SQLAlchemy and Alembic, and building reliable fallbacks for AI applications.</p>
+        <p id="interests">Away from the keyboard, I enjoy cycling, cricket, gardening, travel, yoga, anime and music. I also follow robotics.</p>
+        <a href="#contact">Contact me ↗</a>
       </div>
     </div>
   </section>
