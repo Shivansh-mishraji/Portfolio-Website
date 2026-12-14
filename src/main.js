@@ -5,6 +5,7 @@ function setMenu(open) {
   trigger.classList.toggle('open', open)
   trigger.setAttribute('aria-expanded', String(open))
   document.body.classList.toggle('nav-open', open)
+  if (open) menu.querySelector('a').focus()
 }
 window.toggleNav = () => setMenu(menu.hidden)
 window.closeNav = () => setMenu(false)
@@ -14,6 +15,10 @@ document.addEventListener('keydown', event => {
     trigger.focus()
   }
 })
+document.addEventListener('focusin', event => {
+  if (!menu.hidden && !menu.contains(event.target) && event.target !== trigger) setMenu(false)
+})
+document.querySelector('.logo').addEventListener('click', () => setMenu(false))
 matchMedia('(max-width:980px)').addEventListener('change', () => setMenu(false))
 
 const tabs = document.querySelectorAll('.tab')
@@ -27,9 +32,16 @@ window.switchTab = (id, selected) => {
   }
 }
 window.switchTab('core', document.querySelector('#tab-core'))
-for (const bar of document.querySelectorAll('.bar-fill')) {
-  bar.style.width = bar.dataset.pct + '%'
-}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('keydown', event => {
+    const offsets = { ArrowRight: 1, ArrowLeft: -1 }
+    if (!Object.hasOwn(offsets, event.key)) return
+    event.preventDefault()
+    const next = tabs[(index + offsets[event.key] + tabs.length) % tabs.length]
+    next.focus()
+    next.click()
+  })
+})
 
 const archive = document.querySelector('#archive')
 const search = archive.querySelector('input')
@@ -42,10 +54,10 @@ window.addEventListener('hashchange', () => {
   if (location.hash === '#archive') archive.open = true
 })
 function filter() {
-  const terms = search.value.toLowerCase().trim().split(/\s+/)
+  const terms = search.value.toLowerCase().replace(/[-_]/g, ' ').trim().split(/\s+/)
   let found = 0
   for (const row of rows) {
-    const text = row.querySelector('strong').textContent.toLowerCase()
+    const text = row.querySelector('strong').textContent.toLowerCase().replace(/[-_]/g, ' ')
     row.hidden = !terms.every(term => text.includes(term))
     if (!row.hidden) found++
   }
@@ -90,6 +102,7 @@ form.addEventListener('submit', async event => {
   }
   data.set('_subject', data.get('subject').trim() || 'Portfolio enquiry')
   submit.disabled = true
+  form.setAttribute('aria-busy', 'true')
   delivery.textContent = 'Sending…'
   try {
     const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
@@ -106,5 +119,6 @@ form.addEventListener('submit', async event => {
     delivery.textContent = 'Could not send your message. Please retry or email shivanshmishraji90@gmail.com.'
   } finally {
     submit.disabled = false
+    form.removeAttribute('aria-busy')
   }
 })
