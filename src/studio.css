@@ -257,3 +257,21 @@ section:not(#hero) {content-visibility:visible; padding:74px 6%}
   #contact .ct-grid {grid-template-columns:minmax(0,1fr); gap:32px}
   #cform .frow {grid-template-columns:minmax(0,1fr)}
 }
+
+/* Skills in use and upcoming study goals */
+.roadmap {margin-top:42px}
+.roadmap h3 {font:600 24px/1.25 var(--head); letter-spacing:-.04em}
+.tracks {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; margin-top:20px}
+.tracks article {border-top:1px solid #413b52; padding-top:20px}
+.tracks h4 {font:550 17px/1.4 var(--head); letter-spacing:-.025em}
+.tracks p {font-size:14px; color:var(--txt2); line-height:1.75; margin:10px 0}
+.tracks a {color:var(--violet-l); font-size:13px; text-underline-offset:4px}
+#placetrack .overline {letter-spacing:.04em; line-height:1.6}
+#placetrack h3 {font-size:clamp(34px,3.6vw,56px)}
+#placetrack .overline:before {content:''; display:inline-block; margin-right:9px; border-radius:50%; width:7px; height:7px; background:#90dfbd}
+@media(max-width:800px) {
+  .tracks {grid-template-columns:1fr; gap:16px}
+  .tracks article {padding-top:14px}
+  .open-to {font-size:10px}
+  #placetrack .overline {font-size:10px; letter-spacing:0}
+}
