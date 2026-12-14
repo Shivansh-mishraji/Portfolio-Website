@@ -108,7 +108,7 @@
         <span class="open-to">Open to internships &amp; entry-level jobs</span>
         <h1>Shivansh<br><span>Mishra.</span></h1>
         <div class="position">Python Backend &amp; AI Engineer</div>
-        <p>I’m a third-year B.Tech CSE student building Python APIs, database-backed applications and AI tools. I’m actively developing PlaceTrack to help students manage their job search.</p>
+        <p>I’m a third-year B.Tech CSE student building APIs with FastAPI and SQLAlchemy. My flagship project, PlaceTrack, helps students manage their job search.</p>
         <div class="actions">
           <a href="#projects">Explore PlaceTrack ↓</a>
           <a href="./resume-master.html">View résumé ↗</a>
@@ -307,6 +307,7 @@
         <button class="tab on" id="tab-core" aria-controls="panel-core" onclick="switchTab('core',this)">Backend</button>
         <button class="tab" id="tab-ds" aria-controls="panel-ds" onclick="switchTab('ds',this)">AI &amp; data</button>
         <button class="tab" id="tab-tools" aria-controls="panel-tools" onclick="switchTab('tools',this)">Testing &amp; delivery</button>
+        <button class="tab" id="tab-swe" aria-controls="panel-swe" onclick="switchTab('swe',this)">Software engineering</button>
         <button class="tab" id="tab-web" aria-controls="panel-web" onclick="switchTab('web',this)">Interfaces</button>
         <button class="tab" id="tab-soft" aria-controls="panel-soft" onclick="switchTab('soft',this)">Collaboration</button>
       </div>
@@ -315,7 +316,7 @@
           <div><h3>Python APIs and persistence</h3><p>I use Pydantic to validate requests, SQLAlchemy to map related records and Alembic to keep schema changes reproducible.</p>
             <a href="https://github.com/Shivansh-mishraji/Python-Learning-Journey">Explore the API exercises ↗</a>
           </div>
-          <ul class="stack"><li>FastAPI</li><li>Pydantic</li><li>SQLAlchemy 2.0</li><li>Alembic</li><li>PostgreSQL</li><li>SQLite</li></ul>
+          <ul class="stack"><li>Python</li><li>SQL</li><li>REST APIs</li><li>FastAPI</li><li>Pydantic</li><li>SQLAlchemy 2.0</li><li>Alembic</li><li>PostgreSQL</li><li>SQLite</li></ul>
         </div>
       </article>
       <article class="panel" id="panel-ds" aria-labelledby="tab-ds">
@@ -323,7 +324,7 @@
           <div><h3>Document processing and machine learning</h3><p>My work ranges from parsing résumés in memory to exploring churn patterns in banking data and evaluating regression models.</p>
             <a href="https://github.com/Shivansh-mishraji/BankChurners-DataAnalyzer">Review the churn analysis ↗</a>
           </div>
-          <ul class="stack"><li>PyMuPDF</li><li>Gemini</li><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>Matplotlib</li><li>Seaborn</li><li>Jupyter</li></ul>
+          <ul class="stack"><li>LLM integration</li><li>PyMuPDF</li><li>Gemini</li><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>Matplotlib</li><li>Seaborn</li><li>Jupyter</li></ul>
         </div>
       </article>
       <article class="panel" id="panel-tools" aria-labelledby="tab-tools">
@@ -331,7 +332,16 @@
           <div><h3>Testing API behavior</h3><p>I use isolated test data to check how APIs handle invalid inputs and simulate provider failures to exercise fallback paths.</p>
             <a href="https://github.com/Shivansh-mishraji/AI-Powered-Resume-Analyzer">View the analyzer repository ↗</a>
           </div>
-          <ul class="stack"><li>Pytest</li><li>FastAPI TestClient</li><li>Git</li><li>GitHub Actions</li><li>Docker</li><li>Postman</li><li>Render</li><li>Vercel</li></ul>
+          <ul class="stack"><li>Pytest</li><li>FastAPI TestClient</li><li>Git</li><li>GitHub Actions</li><li>Docker</li><li>Postman</li><li>Linux</li><li>Render</li><li>Vercel</li></ul>
+        </div>
+      </article>
+      <article class="panel" id="panel-swe" aria-labelledby="tab-swe">
+        <div class="practice">
+          <div><h3>Data structures and program design</h3>
+            <p>In PlaceTrack, I use lists and dictionaries to model application records. I separate input validation from record operations so the same checks apply when creating and editing an application.</p>
+            <a href="https://github.com/Shivansh-mishraji/PlaceTrack/blob/main/main.py">Read the Python implementation ↗</a>
+          </div>
+          <ul class="stack"><li>Python</li><li>C</li><li>Data structures</li><li>Algorithms</li><li>Object-oriented programming</li><li>Error handling</li><li>Git</li></ul>
         </div>
       </article>
       <article class="panel" id="panel-web" aria-labelledby="tab-web">
@@ -350,6 +360,24 @@
           <ul class="stack"><li>Teamwork</li><li>Public speaking</li><li>Prototyping</li><li>Problem solving</li></ul>
         </div>
       </article>
+      <div class="roadmap">
+        <h3>What I’m learning next</h3>
+        <div class="tracks">
+          <article>
+            <h4>Python backend</h4>
+            <p>Take PlaceTrack from in-memory records to persistent storage. Then build a FastAPI service with authentication, pagination and user-specific access.</p>
+            <a href="https://github.com/Shivansh-mishraji/PlaceTrack#version-tracker">PlaceTrack roadmap ↗</a>
+          </article>
+          <article>
+            <h4>AI engineering</h4>
+            <p>Explore embeddings, vector search and retrieval-augmented generation. Compare retrieved results with a keyword baseline and evaluate answer quality on a fixed set of questions.</p>
+          </article>
+          <article>
+            <h4>Software engineering</h4>
+            <p>Deepen my understanding of time and space complexity, concurrency and system design. Practice integration testing, continuous delivery and monitoring with logs and latency metrics.</p>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
   <section id="experience">
