@@ -9,17 +9,19 @@ const __dirname = dirname(__filename)
 
 // Multi-page app: each resume HTML is its own entry point
 export default defineConfig({
+  base: './',
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
       devOptions: { enabled: false },
+      workbox: { globPatterns: ['**/*.{html,css,js,jpeg,webp,svg}'] },
       manifest: {
         name: 'Shivansh Mishra Portfolio',
         short_name: 'Shivansh',
         theme_color: '#04040f',
         icons: [
-          { src: '/profile.webp', sizes: '512x512', type: 'image/webp', purpose: 'any maskable' }
+          { src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml' }
         ]
       }
     })
@@ -27,7 +29,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        resume: resolve(__dirname, 'resume.html'),
         main: resolve(__dirname, 'index.html'),
+        'resume-python-backend': resolve(__dirname, 'resume-python-backend.html'),
         'resume-master': resolve(__dirname, 'resume-master.html'),
         'resume-ml-engineer': resolve(__dirname, 'resume-ml-engineer.html'),
         'resume-data-scientist': resolve(__dirname, 'resume-data-scientist.html'),

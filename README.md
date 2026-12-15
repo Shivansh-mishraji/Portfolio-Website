@@ -1,10 +1,14 @@
 # Shivansh Mishra — Developer Portfolio
 
-Personal portfolio of **Shivansh Mishra**, a B.Tech Computer Science & Engineering student at Babu Banarasi Das University, Lucknow, focused on Python backend engineering, AI-enabled applications, and applied machine learning.
-
-**Redesign preview:** Open the Vercel deployment attached to the PR for `feat/futuristic-portfolio-redesign`, then visit `/redesign-preview/`. The preview is kept separate from the existing root website while it is being reviewed.
+**Shivansh Mishra** is a third-year B.Tech Computer Science & Engineering student at Babu Banarasi Das University, Lucknow. Open to Python backend, AI engineering and software engineering internships and entry-level roles in India or remote.
 
 ## Featured projects
+
+### PlaceTrack — flagship project in active development
+
+A Python CLI for managing internship and job applications. The current v0.0.9 program validates application records and supports search, status filters, updates and confirmed deletion. Records live in memory during a session. Persistent storage and a REST API are planned milestones.
+
+[Source](https://github.com/Shivansh-mishraji/PlaceTrack/blob/main/main.py) · [Roadmap](https://github.com/Shivansh-mishraji/PlaceTrack)
 
 ### AI-Powered Resume Analyzer & ATS Semantic Engine
 A resume-analysis application built with FastAPI, Google Gemini, React and Vite. The portfolio project description highlights PDF parsing with PyMuPDF, BYOK credential handling, deterministic fallback scoring, and backend tests.
@@ -59,10 +63,6 @@ Build for production:
 npm run build
 npm run preview
 ```
-
-## Redesign branch
-
-The redesign is developed on `feat/futuristic-portfolio-redesign` and served from `redesign-preview/` (with a mirrored copy in `public/redesign-preview/` for Vite static hosting). It is intentionally isolated from `main`; no production replacement is made by this branch alone.
 
 ## Connect
 
