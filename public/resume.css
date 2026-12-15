@@ -9,8 +9,8 @@ body, h1, h2, h3, p, ul { margin: 0 }
 body { font-size: 15px; line-height: 1.46 }
 a { color: var(--accent); text-underline-offset: 3px }
 nav, main { max-width: 880px; margin: 0 auto }
-nav, address, h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 15px }
-nav, h3 { justify-content: space-between }
+nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 15px }
+nav { justify-content: space-between }
 nav { align-items: center; padding: 16px 0; font-size: 14px }
 button {
   background: #172346;
@@ -51,16 +51,18 @@ li + li { margin-top: .14em }
 @media screen and (max-width: 520px) {
   nav { font-size: 12px }
   button { padding: 11px 10px }
-  h3 span { width: 100% }
+  address a, h3 span { display: inline-block; max-width: 100% }
 }
 @page { size: A4; margin: 12mm 14mm }
 @media print {
   :root { background: white }
-  body { font-size: 11pt; line-height: 1.32 }
+  body { font-size: 11pt; line-height: 1.26 }
   main { padding: 0; box-shadow: none; max-width: none; margin: 0 }
   nav { display: none }
   a { text-decoration: none }
-  h2 { margin: .95em 0 .4em; break-after: avoid }
-  h3 { margin-top: .55em; break-after: avoid }
+  address { font-size: 9.5pt; margin-bottom: 0 }
+  h1 { font-size: 2em }
+  h2 { letter-spacing: normal; margin: .65em 0 .25em; break-after: avoid }
+  h3 { margin-top: .4em; break-after: avoid }
   li { break-inside: avoid }
 }
