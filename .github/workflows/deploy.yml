@@ -135,9 +135,13 @@ jobs:
                 assert.doesNotMatch(await page.innerText('main'), /hackerrank/i)
                 assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
                 assert.ok(await page.evaluate(() => getComputedStyle(document.body).fontFamily.includes('Arial')))
+                const bodyText = await page.locator('main').evaluate(main =>
+                  [...main.querySelectorAll('h1,h2,h3,p,address div,li')]
+                    .map(el => el.innerText).join(' ').replace(/\s+/g, ' ').trim().toLowerCase())
                 const pdf = await page.pdf({ format: 'A4', preferCSSPageSize: true })
                 const text = execFileSync('pdftotext', ['-', '-'], { input: pdf, encoding: 'utf8' })
                   .replace(/\s+/g, ' ').toLowerCase()
+                assert.equal(text.replace(/•/g, ' ').replace(/\s+/g, ' ').trim(), bodyText, role)
                 for (const term of ['Shivansh Mishra', role, 'shivanshmishraji90@gmail.com',
                   'github.com/Shivansh-mishraji', 'linkedin.com/in/shivansh-mishra-132b97358',
                   'Professional Summary', 'Education', 'Technical Skills', 'Projects', 'Work Experience',
