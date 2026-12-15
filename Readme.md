@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://shivansh-mishraji.github.io/Portfolio-Website/" target="_blank">
+  <a href="https://resume-webpage-ashy.vercel.app/" target="_blank">
     <img src="https://img.shields.io/badge/🌐_Live_Portfolio-7C3AED?style=for-the-badge" alt="Live Site" />
   </a>
   <img src="https://img.shields.io/badge/Status-Active-10b981?style=for-the-badge" alt="Status" />

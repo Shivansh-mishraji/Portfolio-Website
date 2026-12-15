@@ -15,7 +15,12 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       devOptions: { enabled: false },
-      workbox: { globPatterns: ['**/*.{html,css,js,jpeg,webp,svg}'] },
+      workbox: {
+        // Each résumé is an independent page, including after a service worker takes control.
+        navigateFallback: null,
+        globPatterns: ['**/*.{html,css,js,jpeg,webp,svg}'],
+        globIgnores: ['redesign-preview/**']
+      },
       manifest: {
         name: 'Shivansh Mishra Portfolio',
         short_name: 'Shivansh',
