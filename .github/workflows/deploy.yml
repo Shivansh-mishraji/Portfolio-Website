@@ -37,6 +37,7 @@ jobs:
       - name: Check built portfolio in Chrome
         run: |
           npm install --prefix "$RUNNER_TEMP/portfolio-check" --no-audit --no-fund playwright-core@1.51.1 esbuild@0.25.12
+          command -v pdftotext || sudo apt-get install -y poppler-utils
           npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
           mkdir -p "$RUNNER_TEMP/preview"
           cp dist/resume*.html dist/resume.css "$RUNNER_TEMP/preview/"
@@ -59,6 +60,7 @@ jobs:
           cd "$RUNNER_TEMP/portfolio-check"
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict'
+          import { execFileSync } from 'node:child_process'
           import { chromium } from 'playwright-core'
           const browser = await chromium.launch({
             channel: 'chrome',
@@ -134,6 +136,14 @@ jobs:
                 assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
                 assert.ok(await page.evaluate(() => getComputedStyle(document.body).fontFamily.includes('Arial')))
                 const pdf = await page.pdf({ format: 'A4', preferCSSPageSize: true })
+                const text = execFileSync('pdftotext', ['-', '-'], { input: pdf, encoding: 'utf8' })
+                  .replace(/\s+/g, ' ').toLowerCase()
+                for (const term of ['Shivansh Mishra', role, 'shivanshmishraji90@gmail.com',
+                  'github.com/Shivansh-mishraji', 'linkedin.com/in/shivansh-mishra-132b97358',
+                  'Professional Summary', 'Education', 'Technical Skills', 'Projects', 'Work Experience',
+                  'BharatCares | Aug 2026 - Sep 2026', 'IBMMooc | Feb 2026 - Mar 2026', 'Certifications']) {
+                  assert.ok(text.includes(term.toLowerCase()), role + ' PDF missing ' + term)
+                }
                 assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length, 1, role)
               }
               await page.click('a[href="./#resume"]')
