@@ -16,7 +16,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       devOptions: { enabled: false },
       workbox: {
-        // Each résumé is an independent page, including after a service worker takes control.
+        // Each resume is an independent page, including after a service worker takes control.
         navigateFallback: null,
         globPatterns: ['**/*.{html,css,js,jpeg,webp,svg}'],
         globIgnores: ['redesign-preview/**']

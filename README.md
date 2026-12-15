@@ -2,7 +2,7 @@
 
 **Shivansh Mishra** is a third-year B.Tech Computer Science & Engineering student at Babu Banarasi Das University, Lucknow. Open to Python backend, AI engineering and software engineering internships and entry-level roles in India or remote.
 
-[Portfolio](https://resume-webpage-ashy.vercel.app/) · [Résumé library](https://resume-webpage-ashy.vercel.app/#resume)
+[Portfolio](https://resume-webpage-ashy.vercel.app/) · [Resume library](https://resume-webpage-ashy.vercel.app/#resume)
 
 ## Featured projects
 
