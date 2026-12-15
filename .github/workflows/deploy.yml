@@ -22,11 +22,11 @@ jobs:
       - name: Set up Node.js ⚙️
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies 📦
-        run: npm install
+        run: npm ci
 
       - name: Lint check 🔍
         run: npm run lint
@@ -34,17 +34,7 @@ jobs:
       - name: Build project 🏗️
         run: npm run build
 
-      - name: Check anonymous preview access
-        if: github.event_name == 'pull_request' && github.head_ref == 'feat/interactive-portfolio'
-        run: |
-          for url in https://resume-webpage-git-feat-inte-56b2fd-shivansh-mishrajis-projects.vercel.app/ https://resume-webpage-ashy.vercel.app/ https://shivansh-mishraji.github.io/Portfolio-Website/; do
-            echo "Checking $url"
-            curl --max-time 15 -sSL -w "HTTP %{http_code} redirects=%{num_redirects}\\n" "$url" -o "$RUNNER_TEMP/preview-check.html" || continue
-            grep -Eo '<title>[^<]{1,120}|class="sculpture"|class="pipeline"|Vercel Authentication|DEPLOYMENT_NOT_FOUND' "$RUNNER_TEMP/preview-check.html" | head -6 || true
-          done
-
       - name: Check built portfolio in Chrome
-        if: github.event_name == 'pull_request'
         run: |
           npm install --prefix "$RUNNER_TEMP/portfolio-check" --no-audit --no-fund playwright-core@1.51.1 esbuild@0.25.12
           npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
@@ -136,9 +126,11 @@ jobs:
             for (const url of resumes) {
               assert.equal((await page.goto(url)).status(), 200)
               assert.ok(await page.isVisible('button[onclick*="print"]'))
-              if (await page.locator('main header p').count()) {
+              assert.equal(await page.locator('main header p').count(), 1)
+              {
                 const role = await page.innerText('main header p')
                 assert.ok(roles.delete(role))
+                assert.doesNotMatch(await page.innerText('main'), /hackerrank/i)
                 assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
                 assert.ok(await page.evaluate(() => getComputedStyle(document.body).fontFamily.includes('Arial')))
                 const pdf = await page.pdf({ format: 'A4', preferCSSPageSize: true })
@@ -152,6 +144,25 @@ jobs:
             await page.waitForSelector('.sculpture.ready')
             assert.ok(await page.locator('.story img').evaluate(img => img.naturalWidth > 0))
             assert.deepEqual(errors, [])
+
+            // A returning visitor must reach each real document after the worker takes control.
+            const offline = await browser.newContext({ reducedMotion: 'reduce' })
+            const cached = await offline.newPage()
+            await cached.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1'
+              ? route.continue() : route.abort())
+            await cached.goto('http://127.0.0.1:4173/')
+            await cached.evaluate(async () => { await navigator.serviceWorker.ready })
+            await cached.reload()
+            assert.ok(await cached.evaluate(() => !!navigator.serviceWorker.controller))
+            await offline.setOffline(true)
+            for (const url of resumes) {
+              const response = await cached.goto(url)
+              assert.ok(response.fromServiceWorker())
+              assert.equal(await cached.locator('main header p').count(), 1)
+            }
+            await cached.goto('http://127.0.0.1:4173/')
+            assert.equal(await cached.locator('.library a[href*="resume-"]').count(), 6)
+            await offline.close()
           } finally {
             await browser.close()
           }
